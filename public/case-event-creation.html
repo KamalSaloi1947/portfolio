@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Kamal designed the way teams get an event into DelightLoop, and why a dinner ended up as a record instead of a page.">
+<meta property="og:title" content="Event creation · Kamal Saloi">
+<meta property="og:image" content="/assets/ev-candlelit.jpg">
+<link rel="icon" href="/favicon.ico">
+<title>Event creation · Kamal Saloi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair .fig{padding:72px 0 24px}
+@media (max-width:760px){.pair{grid-template-columns:1fr;gap:0}}
+.quote{font:500 24px/1.35 Inter;letter-spacing:-.02em;color:var(--ink);border-left:2px solid var(--purple);padding-left:18px}
+.quote span{display:block;margin-top:6px;font:400 14px Inter;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="topblur"></div>
+<a class="back" href="index.html"><i>←</i> Kamal Saloi</a>
+
+<header class="hero" id="top">
+  <div class="col">
+    <h1 class="rv">Event creation</h1>
+    <p class="lede rv">How I designed the way a team gets an event into DelightLoop, and the day I learned a dinner shouldn't be an event page at all.</p>
+    <div class="meta rv">
+      <div><span>Role</span>Product designer, end to end</div>
+      <div><span>Company</span>DelightLoop</div>
+      <div><span>When</span>Dec 2 to Dec 7, 2026</div>
+      <div><span>Made for</span>Desktop and mobile</div>
+    </div>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"h1","x":28,"y":21},{"n":"h2","x":21,"y":43,"bend":-1},{"n":"h3","x":62,"y":88}]'>
+    <span class="note" id="h1" style="left:36%;top:0">how all your events did, in four numbers</span>
+    <span class="note" id="h2" style="left:-15%;top:46%;max-width:150px">only what needs you</span>
+    <span class="note" id="h3" style="left:76%;top:94%">real photos, not empty cards</span>
+    <div class="frame"><img src="assets/ev-events.jpg" alt="Events page with How your events did, Needs you and upcoming dinners"></div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Most events already exist somewhere</h2>
+    <p class="rv">Here's the thing about B2B events. By the time a marketer opens DelightLoop, the event usually already lives somewhere else: a Luma page, an Eventbrite listing, a page on their own site.</p>
+    <p class="rv">So there are three ways in: <b>create one from scratch</b>, <b>paste a link</b>, or <b>import from Luma or Eventbrite</b>. Pasting a link starts reading the page straight away. There's no Read button to press. Whatever it finds fills in the event, and anything it can't find shows first, so you can add it right there or later.</p>
+    <p class="rv">Paid events are different. We don't take money, so a paid event keeps its tickets on Luma or Eventbrite, and we keep the event and its guest list in sync.</p>
+  </div>
+  <div class="wide pair">
+    <div class="fig rv" data-arrows='[{"n":"a1","x":23,"y":48},{"n":"a2","x":66,"y":73,"bend":-1}]'>
+      <span class="note" id="a1" style="left:0;top:0">paste a link, that's it</span>
+      <span class="note" id="a2" style="left:58%;top:0">not ready yet, so it says so</span>
+      <div class="frame"><img src="assets/ev-new.jpg" alt="New event modal: create, paste a link, or import"></div>
+    </div>
+    <div class="fig rv" data-arrows='[{"n":"a3","x":25,"y":48},{"n":"a4","x":24,"y":94,"bend":-1}]'>
+      <span class="note" id="a3" style="left:30%;top:0">what it couldn't find comes first</span>
+      <span class="note" id="a4" style="left:46%;top:96%">you can still carry on</span>
+      <div class="frame"><img src="assets/ev-missing.jpg" alt="Add from a link with two details still to add"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Twist one: modal or pages?</h2>
+    <p class="rv">I first put the whole thing in a modal. Then I looked at Meetup again.</p>
+    <p class="quote rv">"Meetup's UI is not a modal, it's pages."<span>Me, in my own review notes</span></p>
+    <ul class="twist rv">
+      <li><div class="d">Version 1</div><span class="t">Everything happens in one modal: suggestions, pasting a link, importing.</span></li>
+      <li><div class="d">Version 2</div><span class="t">Everything happens on full pages, with a back link to Events.</span></li>
+      <li class="now"><div class="d">Where it landed</div><span class="t">The choice is a modal, because it's one quick decision. Each choice then opens its own full page, because that's real work.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Not like Luma, not like Eventbrite</h2>
+    <p class="rv">The obvious references were the event tools themselves. I didn't want them. Honestly, I don't even like their UI. So Meetup became the main reference, plus strong apps from any industry, and the guest page got its own personality: real photos, a framed cover, soft tiles for Who's going, Calendar, Ask the host and Map, and pill buttons that feel like an invitation rather than an admin tool.</p>
+    <p class="rv">Then the font. This one took three tries.</p>
+    <ul class="twist rv">
+      <li><div class="d">Try 1</div><span class="t">Inter, like the app. It looked basic.</span></li>
+      <li><div class="d">Try 2</div><span class="t">Something with character: Fraunces, Instrument Serif, Bricolage. Too playful for the managers and executives who actually come to these dinners.</span></li>
+      <li class="now"><div class="d">Where it landed</div><span class="t">One calm font, Hanken Grotesk, on every theme. Bold with tight tracking for titles, regular for everything else.</span></li>
+    </ul>
+  </div>
+  <div class="wide pair">
+    <div class="fig rv" data-arrows='[{"n":"b1","x":72,"y":57},{"n":"b2","x":66,"y":91,"bend":-1}]'>
+      <span class="note" id="b1" style="left:0;top:0">tiles, not a wall of buttons</span>
+      <span class="note" id="b2" style="left:6%;top:96%">seats left, at a glance</span>
+      <div class="frame"><img src="assets/ev-candlelit.jpg" alt="Guest page in the Candlelit theme"></div>
+    </div>
+    <div class="fig rv" data-arrows='[{"n":"b3","x":70,"y":41}]'>
+      <span class="note" id="b3" style="left:30%;top:0">Painted: the venue, hand-painted</span>
+      <div class="frame"><img src="assets/ev-painted.jpg" alt="Guest page in the Painted theme"></div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="rv">One detail I care about a lot: asking for a seat <b>holds</b> it, it doesn't confirm it. So there's no "Add to calendar" until the host says yes. Until then the guest sees "Your seat is held" and that we've emailed them a link back to the page.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"c1","x":50,"y":52},{"n":"c2","x":70,"y":93,"bend":-1}]'>
+    <span class="note" id="c1" style="left:58%;top:0">held, not confirmed</span>
+    <span class="note" id="c2" style="left:4%;top:96%">and no calendar button yet</span>
+    <div class="frame"><img src="assets/ev-held.jpg" alt="Your seat is held confirmation"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Things I took out</h2>
+    <div class="ba rv">
+      <div><h3>Goal</h3><s>Each event has a goal, like meetings booked within a few weeks.</s><p>No goal on the event. Booking meetings is a campaign's goal. The event is a way to get there, and its own results are registrations and attendance.</p></div>
+      <div><h3>Topics</h3><s>Topics on the event page, like Meetup.</s><p>Gone. Meetup uses topics so people discover other events. Our pages are private invitations, so a guest has no use for them.</p></div>
+      <div><h3>The numbers</h3><s>Registered, Attended, Meetings booked, Pipeline influenced.</s><p>Events, Engaged, Registered, Attended. Meetings and pipeline belong in each loop's impact report, not on the Events page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">The big twist: a dinner isn't a page</h2>
+    <p class="rv">I'd built a lovely guest page with three themes. Then, in the Dec 3 review, we changed what a dinner is. <b>A dinner is a record, not a published event.</b> No public page, no theme, no publish button. Invites, RSVPs and the pages guests see all run in the dinner's loop, through its campaigns.</p>
+    <p class="rv">The guest pages didn't go to waste. Every other kind of event still uses them. Pick Dinner in the type menu and the same create page switches into a dinner record, right there, with no reload. Switch back and the full page returns, with nothing you typed lost.</p>
+    <p class="rv">A dinner keeps what the loop needs: when and where, who it's for, the hosts (only people from your workspace, because they're the sellers who'll nominate guests), seats, and the questions for guests. It drops speakers, agenda and approvals.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"d1","x":24,"y":12},{"n":"d2","x":39,"y":88,"bend":-1}]'>
+    <span class="note" id="d1" style="left:34%;top:0">pick Dinner, and the page changes</span>
+    <span class="note" id="d2" style="left:52%;top:96%">who it's for, by role</span>
+    <div class="frame"><img src="assets/ev-record.jpg" alt="Dinner record form"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Ask about the loop at the right moment</h2>
+    <p class="rv">A dinner on its own does nothing. The invites come from its loop. So I put a "Next, run a Dinner loop" card beside the form.</p>
+    <p class="rv">It read like a to-do list while people were still filling in the form. So it moved to the moment that matters: when you press <b>Save event</b>, a purple modal asks whether to set up the loop now, with a preview of what it would run before, during and after the dinner. Save and review the loop, or just save. Editing a dinner later skips the question.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"e1","x":26,"y":64,"bend":-1},{"n":"e2","x":66,"y":44}]'>
+    <span class="note" id="e1" style="left:-2%;top:96%">one question, at the right time</span>
+    <span class="note" id="e2" style="left:62%;top:0">before, at, and after the dinner</span>
+    <div class="frame"><img src="assets/ev-loopmodal.jpg" alt="Run a Dinner loop modal after saving"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">What's still open</h2>
+    <p class="rv">The calendar view still borrows from Luma, which goes against my own rule, so it needs another pass. And clicking a campaign from an event is meant to open its analytics, which aren't designed yet.</p>
+  </div>
+</section>
+
+<div class="col next"><a href="case-dinner-loop.html"><b>Dinner Loop</b><span>Next case study →</span></a></div>
+
+<script type="module">
+import { theme, mountDock } from './shared.js';
+import { mountCase } from './case.js';
+theme(false); mountDock({ home: 'index.html', work: 'index.html#work', about: 'index.html#about' });
+mountCase();
+</script>
+</body>
+</html>

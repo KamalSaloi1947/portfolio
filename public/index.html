@@ -129,7 +129,7 @@ document.getElementById('aboutText').innerHTML = ABOUT;
 
 const rows = document.getElementById('rows'), peek = document.getElementById('peek');
 rows.innerHTML = WORK.map((w, i) => w.shots.length
-  ? `<div class="row" data-i="${i}" ${w.id === 'dinner' ? 'data-href="case-dinner-loop.html"' : ''} ${w.loom ? `data-loom="${i}"` : ''}><div class="top"><b>${w.name}</b><span>${w.org}</span><em>${w.soon ? 'Case study soon' : w.lead ? 'Case study' : w.loom ? 'Watch' : 'Screens'} <i>${w.soon ? '' : w.loom ? '▶' : '↗'}</i></em></div><div class="more"><p>${w.line}</p><div class="thumb"><img src="${src(w.shots[0])}" alt="" loading="lazy"></div></div></div>`
+  ? `<div class="row" data-i="${i}" ${w.href ? `data-href="${w.href}"` : ''} ${w.loom ? `data-loom="${i}"` : ''}><div class="top"><b>${w.name}</b><span>${w.org}</span><em>${w.soon ? 'Case study soon' : w.lead ? 'Case study' : w.loom ? 'Watch' : 'Screens'} <i>${w.soon ? '' : w.loom ? '▶' : '↗'}</i></em></div><div class="more"><p>${w.line}</p><div class="thumb"><img src="${src(w.shots[0])}" alt="" loading="lazy"></div></div></div>`
   : `<div class="row mute"><div class="top"><b>${w.name}</b><span>${w.org}</span><em>Screens coming</em></div><div class="more"></div></div>`).join('');
 
 /* preview: follows the cursor smoothly, crossfades between that project's screens */

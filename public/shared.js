@@ -198,9 +198,9 @@ export const ABOUT = `<p>I'm Kamal, a product designer in Bangalore. At DelightL
 
 /* real work, shared by every version */
 export const WORK = [
-  { id: 'dinner', name: 'Dinner Loop', org: 'DelightLoop', lead: true, shots: ['dl-seating.jpg', 'dl-plan.jpg', 'dl-live.jpg'],
+  { id: 'dinner', name: 'Dinner Loop', org: 'DelightLoop', lead: true, href: 'case-dinner-loop.html', shots: ['dl-seating.jpg', 'dl-plan.jpg', 'dl-live.jpg'],
     line: "Each seat shows that company's open pipeline from the CRM. Locking the chart again reprints only the seat cards that changed." },
-  { id: 'event', name: 'Event creation', org: 'DelightLoop', lead: true, soon: true, shots: ['ev-events.jpg', 'ev-new.jpg', 'ev-link.jpg'],
+  { id: 'event', name: 'Event creation', org: 'DelightLoop', lead: true, href: 'case-event-creation.html', shots: ['ev-events.jpg', 'ev-new.jpg', 'ev-link.jpg'],
     line: 'A dinner is a record, not a page. Invites, RSVPs and the guest pages all run in its Dinner Loop.' },
   { id: 'surfaces', name: 'Surfaces', org: 'DelightLoop', shots: ['sf-preview.jpg', 'sf-templates.jpg'],
     line: 'Preview any template as a real person from your audience, on desktop or mobile.' },
