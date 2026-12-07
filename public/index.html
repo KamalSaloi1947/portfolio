@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kamal Saloi owns product design at DelightLoop, across the customer app, GiftOps and the print-partner portal.">
+<meta property="og:title" content="Kamal Saloi · Product designer">
+<meta property="og:description" content="Kamal Saloi owns product design at DelightLoop, across the customer app, GiftOps and the print-partner portal.">
+<meta property="og:image" content="/assets/dl-seating.jpg">
+<link rel="icon" href="/favicon.ico">
+<title>Kamal Saloi · Product designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBFA;--ink:#141317;--ink2:#3C3B41;--muted:#6E6D73;--line:#E7E6E3;--giant:#ECEBE8;--ease:cubic-bezier(.23,1,.32,1)}
+:root.dark{--bg:#0F0F10;--ink:#EDEDEF;--ink2:#C9C8CD;--muted:#8E8D93;--line:#232326;--giant:#1C1C1F}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink)}
+body{font:400 15px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.col{width:min(600px,calc(100% - 40px));margin:0 auto}
+.topblur{position:fixed;left:0;right:0;top:0;height:72px;z-index:40;pointer-events:none;backdrop-filter:blur(10px);-webkit-mask:linear-gradient(#000 30%,transparent)}
+
+.intro{padding:120px 0 72px;display:flex;flex-direction:column;gap:40px}
+.who{display:flex;align-items:center;gap:14px}
+.ava{width:48px;height:48px;flex:none}
+.ava>img{width:48px;height:48px;object-fit:cover;object-position:50% 22%;border-radius:14px;display:block}
+.who .r{color:var(--muted)}.who .n{font-weight:500}
+.clock{margin-left:auto;text-align:right;font:500 12px/1.4 'JetBrains Mono',monospace}.clock small{display:block;color:var(--muted);font-weight:400}
+.prose{display:flex;flex-direction:column;gap:16px;color:var(--muted);font-size:16px}
+.prose b{color:var(--ink);font-weight:500}
+.u{color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}.u:hover{background-size:100% 1px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:500}.chip img{width:17px;height:17px;border-radius:5px;transform:translateY(-1px)}
+.hov{position:relative}
+.pop{position:absolute;z-index:30;pointer-events:none;opacity:0;translate:0 4px;filter:blur(2px);transition:opacity .2s var(--ease),translate .25s var(--ease),filter .2s}
+.hov:hover .pop{opacity:1;translate:0 0;filter:none}
+.card{left:0;top:58px;display:flex;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 32px -8px rgba(0,0,0,.18);white-space:nowrap}
+.card img{width:56px;height:68px;object-fit:cover;object-position:50% 20%;border-radius:8px}.card b{display:block;font-weight:500}.card small{color:var(--muted);font-size:13px}
+.prev{left:50%;bottom:calc(100% + 10px);width:300px;margin-left:-150px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px -10px rgba(0,0,0,.25)}
+.prev img{display:block;width:100%}
+
+/* list */
+.sec{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.sec h2{font:400 14px Inter;color:var(--muted)}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-rows:auto 0fr;padding:10px 0;cursor:pointer;transition:opacity .2s var(--ease),grid-template-rows .38s var(--ease)}
+.row .top{display:flex;align-items:baseline;gap:8px}
+.row .top b{font-weight:500}.row .top span{color:var(--muted)}
+.row .top em{margin-left:auto;font-style:normal;font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.row .top em i{font-style:normal;display:inline-block;transition:transform .25s var(--ease)}
+.row .more{overflow:hidden}
+.row .more p{color:var(--ink2);padding-top:6px;max-width:52ch;opacity:0;transform:translateY(-4px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.rows:hover .row{opacity:.4}
+.rows .row:hover{opacity:1;grid-template-rows:auto 1fr}
+.rows .row:hover .more p{opacity:1;transform:none;transition-delay:.06s}
+.rows .row:hover em i{transform:translate(2px,-2px)}
+.row.mute{cursor:default}
+
+/* floating preview that follows the cursor */
+.peek{position:fixed;left:0;top:0;width:360px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;pointer-events:none;z-index:50;opacity:0;scale:.96;filter:blur(4px);
+  background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 24px 60px -16px rgba(0,0,0,.35);transition:opacity .2s var(--ease),scale .25s var(--ease),filter .2s var(--ease)}
+.peek.on{opacity:1;scale:1;filter:none}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .6s var(--ease)}
+.peek img.on{opacity:1}
+
+section.about{margin-top:96px}
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{position:relative;width:min(960px,100%);display:flex;flex-direction:column;gap:14px;transform:scale(.96) translateY(8px);transition:transform .35s var(--ease)}
+.modal.on .mbox{transform:none}
+.mv{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.mv iframe{width:100%;height:100%;border:0}
+.mt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:15px}.mt b{font-weight:600}.mt span{color:var(--muted);flex:1 1 300px}
+.mx{all:unset;cursor:pointer;position:absolute;right:-6px;top:-44px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--ink);background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+section.about div{display:flex;flex-direction:column;gap:12px;color:var(--muted);font-size:16px}
+footer{padding:96px 0 150px;display:flex;flex-direction:column;gap:56px}
+.contact{color:var(--muted);font-size:16px}
+.giant{display:flex;justify-content:center;font:600 clamp(80px,16.5vw,270px)/.78 Inter;letter-spacing:-.065em;color:var(--giant);user-select:none;overflow:hidden;padding:0 20px 12px}
+.giant span{display:inline-block;transform:translateY(105%)}.giant .sp{width:.22em}
+
+.reveal{opacity:0;transform:translateY(8px);filter:blur(4px)}
+.reveal.in{opacity:1;transform:none;filter:none;transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}.giant span{transform:none}}
+@media (hover:none){.peek{display:none}.row{grid-template-rows:auto 1fr}.row .more p{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topblur"></div>
+<div class="col intro" id="top">
+  <div class="who reveal">
+    <div class="ava hov"><img src="assets/Kamal.webp" alt="Kamal Saloi"><div class="pop card"><img src="assets/Kamal.webp" alt=""><div><b>Kamal Saloi</b><small>Product designer · Bangalore</small></div></div></div>
+    <div><div class="n">Kamal Saloi</div><div class="r">Product designer</div></div>
+    <div class="clock"><span id="clk">--:--:--</span><small>Bangalore</small></div>
+  </div>
+  <div class="prose">
+    <p class="reveal">I design at <span class="hov"><a class="chip u" href="https://delightloop.com" target="_blank"><img src="https://www.google.com/s2/favicons?domain=delightloop.com&sz=64" alt="">DelightLoop</a><span class="pop prev"><img src="assets/ev-events.jpg" alt=""></span></span>, where B2B teams send <b>gifts</b> and <b>letters</b> to the people they want to meet.</p>
+    <p class="reveal">I own product design across all three sides of it: the <b>app</b> where customers run their campaigns, <b>GiftOps</b> where our team prepares every gift and letter, and the <b>portal</b> our print partners use to print and ship them.</p>
+    <p class="reveal">Hover a project to see it, and read the one decision I'd defend first.</p>
+  </div>
+</div>
+
+<div class="col">
+  <section class="sec reveal" id="work"><h2>Selected work</h2><div class="rows" id="rows"></div></section>
+  <section class="sec reveal about" id="about"><h2>About</h2><div id="aboutText"></div></section>
+</div>
+<div class="peek" id="peek"></div>
+<div class="modal" id="modal"><div class="mbox"><button class="mx" aria-label="Close">×</button><div class="mv"></div><div class="mt"></div></div></div>
+
+<footer>
+  <p class="col contact reveal">Reach me on <a class="u" href="https://www.linkedin.com/in/kamal-saloi-01731b342/" target="_blank">LinkedIn</a> or on <a class="u" href="https://x.com/KamalSaloi15710" target="_blank">X</a>.</p>
+  <div class="giant" id="giant"></div>
+</footer>
+
+<script type="module">
+import { spring, clock, reduced, theme, mountDock, ABOUT, WORK, src } from './shared.js';
+theme(false); mountDock(); clock(document.getElementById('clk'));
+document.getElementById('aboutText').innerHTML = ABOUT;
+
+const rows = document.getElementById('rows'), peek = document.getElementById('peek');
+rows.innerHTML = WORK.map((w, i) => w.shots.length
+  ? `<div class="row" data-i="${i}" ${w.id === 'dinner' ? 'data-href="case-dinner-loop.html"' : ''} ${w.loom ? `data-loom="${i}"` : ''}><div class="top"><b>${w.name}</b><span>${w.org}</span><em>${w.soon ? 'Case study soon' : w.lead ? 'Case study' : w.loom ? 'Watch' : 'Screens'} <i>${w.soon ? '' : w.loom ? '▶' : '↗'}</i></em></div><div class="more"><p>${w.line}</p></div></div>`
+  : `<div class="row mute"><div class="top"><b>${w.name}</b><span>${w.org}</span><em>Screens coming</em></div><div class="more"></div></div>`).join('');
+
+/* preview: follows the cursor smoothly, crossfades between that project's screens */
+let tx = 0, ty = 0, x = 0, y = 0, cur = -1, cycle = 0, raf = 0;
+const loop = () => { x += (tx - x) * 0.16; y += (ty - y) * 0.16; peek.style.transform = `translate(${x}px,${y}px)`; raf = requestAnimationFrame(loop); };
+const show = (i) => {
+  if (i === cur) return; cur = i; clearInterval(cycle);
+  const shots = WORK[i].shots;
+  peek.innerHTML = shots.map((s, n) => `<img src="${src(s)}" class="${n ? '' : 'on'}" alt="">`).join('');
+  if (shots.length > 1 && !reduced) { let k = 0; cycle = setInterval(() => { const im = peek.querySelectorAll('img'); im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); }, 1300); }
+};
+rows.addEventListener('pointermove', (e) => {
+  const r = e.target.closest('.row[data-i]');
+  if (!r) { peek.classList.remove('on'); cur = -1; clearInterval(cycle); return; }
+  const colR = rows.getBoundingClientRect().right; tx = colR + 380 < innerWidth ? colR + 32 : Math.min(e.clientX + 24, innerWidth - 380); ty = Math.max(16, Math.min(e.clientY - 110, innerHeight - 250));
+  if (!peek.classList.contains('on')) { x = tx; y = ty; }
+  show(+r.dataset.i); peek.classList.add('on');
+  if (!raf) loop();
+});
+rows.addEventListener('click', (e) => { const r = e.target.closest('.row[data-href]'); if (r) return (location.href = r.dataset.href); const v = e.target.closest('.row[data-loom]'); if (v) openVideo(WORK[+v.dataset.loom]); });
+
+/* video: Loom plays in place, nothing loads until asked for */
+const modal = document.getElementById('modal');
+function openVideo(w) {
+  modal.querySelector('.mv').innerHTML = `<iframe src="https://www.loom.com/embed/${w.loom}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  modal.querySelector('.mt').innerHTML = `<b>${w.name}</b><span>${w.line}</span>${w.site ? `<a class="u" href="${w.site}" target="_blank">Open the redesign ↗</a>` : ''}`;
+  modal.classList.add('on'); peek.classList.remove('on');
+}
+const closeVideo = () => { modal.classList.remove('on'); setTimeout(() => (modal.querySelector('.mv').innerHTML = ''), 250); };
+modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('.mx')) closeVideo(); });
+addEventListener('keydown', (e) => e.key === 'Escape' && closeVideo());
+rows.addEventListener('pointerleave', () => { peek.classList.remove('on'); cur = -1; clearInterval(cycle); });
+
+/* reveals */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el, n) => { el.style.transitionDelay = `${Math.min(n, 4) * 80}ms`; io.observe(el); });
+
+/* name rises in at the end */
+const g = document.getElementById('giant');
+'Kamal Saloi'.split('').forEach((c) => g.insertAdjacentHTML('beforeend', c === ' ' ? '<span class="sp"></span>' : `<span>${c}</span>`));
+const L = [...g.querySelectorAll('span:not(.sp)')].map((el) => { const s = spring({ stiffness: 140, damping: 17, value: reduced ? 0 : 105 }); s.on((v) => (el.style.transform = `translateY(${v}%)`)); return s; });
+new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) L.forEach((s, n) => setTimeout(() => s.set(0), n * 50)); }), { threshold: 0.3 }).observe(g);
+</script>
+</body>
+</html>

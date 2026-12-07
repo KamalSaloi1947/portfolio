@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Kamal designed DelightLoop's Dinner Loop: filling one table with the right people and turning the evening into meetings.">
+<meta property="og:title" content="Dinner Loop · Kamal Saloi">
+<meta property="og:description" content="How Kamal designed DelightLoop's Dinner Loop: filling one table with the right people and turning the evening into meetings.">
+<meta property="og:image" content="/assets/dl-seating.jpg">
+<link rel="icon" href="/favicon.ico">
+<title>Dinner Loop · Kamal Saloi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBFA;--ink:#141317;--ink2:#3C3B41;--muted:#6E6D73;--line:#E7E6E3;--tray:#F1F0EE;--purple:#6941C6;--pSoft:#EFE9FA;--bSoft:#EAF1FA;--gSoft:#E6F1E9;--todo:#FFF3C4;--ease:cubic-bezier(.23,1,.32,1)}
+:root.dark{--bg:#0F0F10;--ink:#EDEDEF;--ink2:#C9C8CD;--muted:#8E8D93;--line:#232326;--tray:#18181A;--purple:#A88BF0;--pSoft:#241D36;--bSoft:#1A2430;--gSoft:#1A2A20;--todo:#3A3216}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink)}
+body{font:400 17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.col{width:min(640px,calc(100% - 40px));margin:0 auto}
+.wide{width:min(1080px,calc(100% - 40px));margin:0 auto}
+.topblur{position:fixed;left:0;right:0;top:0;height:72px;z-index:40;pointer-events:none;backdrop-filter:blur(10px);-webkit-mask:linear-gradient(#000 30%,transparent)}
+.back{position:fixed;top:20px;left:24px;z-index:45;font:500 14px Inter;color:var(--muted);text-decoration:none;display:flex;gap:6px;align-items:center;transition:color .2s var(--ease)}
+.back:hover{color:var(--ink)}.back i{font-style:normal;transition:transform .25s var(--ease)}.back:hover i{transform:translateX(-3px)}
+
+/* type */
+h1{font:600 clamp(40px,6vw,64px)/1.02 Inter;letter-spacing:-.045em}
+.lede{font-size:21px;line-height:1.5;color:var(--ink2);letter-spacing:-.01em}
+h2{font:600 30px/1.15 Inter;letter-spacing:-.035em}
+p{color:var(--ink2)}
+p b{color:var(--ink);font-weight:600}
+.small{font-size:15px;color:var(--muted)}
+section{padding:96px 0 0}
+section .col{display:flex;flex-direction:column;gap:18px}
+.hand{font:500 22px/1.1 Caveat,cursive;color:var(--purple)}
+.todo{background:var(--todo);border-radius:4px;padding:1px 6px;font-size:14px;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* hero */
+.hero{padding:140px 0 0}
+.hero .col{display:flex;flex-direction:column;gap:22px}
+.meta{display:grid;grid-template-columns:repeat(4,auto);gap:8px 32px;justify-content:start;padding-top:12px;border-top:1px solid var(--line)}
+.meta div{display:flex;flex-direction:column;font-size:14px}.meta span{color:var(--muted)}
+
+/* figures with hand-drawn arrows */
+.fig{position:relative;padding:72px 0}
+.fig .frame{position:relative;border-radius:22px;background:var(--tray);padding:40px 48px 0;overflow:hidden}
+.fig .frame img{display:block;width:100%;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 20px 50px -20px rgba(20,19,23,.25)}
+.fig.phone .frame{width:min(420px,100%);margin:0 auto;padding:36px 36px 0}
+.fig.phone .frame img{border-radius:28px 28px 0 0}
+.fig svg.ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.fig svg.ink path{fill:none;stroke:var(--purple);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.note{position:absolute;z-index:4;font:500 22px/1.05 Caveat,cursive;color:var(--purple);max-width:220px;opacity:0;transform:translateY(4px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.fig.drawn .note{opacity:1;transform:none}
+figcaption{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
+
+/* the board */
+.board-wrap{position:relative;margin-top:40px}
+.board-scroll{overflow-x:auto;cursor:grab;scrollbar-width:none;border-radius:22px;background:var(--tray);padding:24px 0}
+.board-scroll::-webkit-scrollbar{display:none}
+.board-scroll.drag{cursor:grabbing}
+.board{position:relative;user-select:none}
+.phase{position:absolute;border-radius:16px;border:1px dashed var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.phase span{position:absolute;top:10px;left:14px;font:600 13px Inter;color:var(--muted)}
+.lane{position:absolute;font-size:13px;line-height:1.35;width:180px;color:var(--muted);transition:color .2s var(--ease)}
+.lane b{display:block;color:var(--ink);font-weight:600}
+.step{position:absolute;width:150px;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;color:var(--muted);opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease),box-shadow .2s var(--ease),filter .2s}
+.step b{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:2px}
+.step.p{background:var(--pSoft)}.step.s{background:var(--bSoft)}.step.o{background:var(--gSoft)}
+.board.on .step{opacity:1;transform:none}
+.board.focus .step{filter:saturate(.3);opacity:.35}
+.board.focus .step.hl{filter:none;opacity:1;box-shadow:0 0 0 1.5px var(--purple)}
+.board svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.board svg path{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-linecap:round}
+.board svg path.hand{stroke:var(--purple);stroke-dasharray:4 5}
+.board svg text{font:500 11px Inter;fill:var(--purple)}
+.board-hint{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--muted)}
+.board-hint a{color:var(--ink);text-decoration:none}
+
+/* twists */
+.twist{display:flex;flex-direction:column;gap:0;border-left:1.5px solid var(--line);padding-left:22px;margin-left:4px}
+.twist li{list-style:none;position:relative;padding:0 0 22px}
+.twist li::before{content:"";position:absolute;left:-28.5px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--muted)}
+.twist li.now::before{background:var(--purple);box-shadow:none}
+.twist .d{font:500 13px 'JetBrains Mono',monospace;color:var(--muted)}
+.twist .t{display:inline;color:var(--ink2);background:linear-gradient(var(--muted),var(--muted)) 0 55%/0 1.5px no-repeat;transition:background-size .7s var(--ease),color .7s var(--ease)}
+.twist.on li:not(.now) .t{background-size:100% 1.5px;color:var(--muted)}
+.twist li:nth-child(2) .t{transition-delay:.35s}.twist li:nth-child(3) .t{transition-delay:.7s}.twist li:nth-child(4) .t{transition-delay:1.05s}
+.twist li.now .t{color:var(--ink);font-weight:500}
+
+/* steps shrinking */
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;padding:6px 0}
+.steps span{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--tray);white-space:nowrap;overflow:hidden;max-width:220px;transition:max-width .7s var(--ease) .4s,padding .7s var(--ease) .4s,opacity .4s var(--ease),margin .7s var(--ease) .4s,background .3s}
+.steps i{font-style:normal;color:var(--muted)}
+.steps.on span.cut{max-width:0;padding:6px 0;opacity:0;margin:0 -4px}
+.steps.on span.keep{background:var(--pSoft);color:var(--ink)}
+.steps.on i.cut{display:none}
+
+/* before → after rows */
+.ba{display:flex;flex-direction:column}
+.ba div{display:grid;grid-template-columns:120px 1fr;gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.ba h3{font:600 16px Inter;grid-row:span 2}
+.ba s{color:var(--muted);text-decoration-thickness:1.5px;text-decoration-color:var(--muted)}
+.ba p{font-size:16px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(10px);filter:blur(5px)}
+.rv.in{opacity:1;transform:none;filter:none;transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+
+.next{padding:140px 0 170px}
+.next a{display:flex;justify-content:space-between;align-items:baseline;text-decoration:none;border-top:1px solid var(--line);padding-top:18px}
+.next a b{font:600 30px Inter;letter-spacing:-.035em}.next a span{color:var(--muted);transition:transform .25s var(--ease)}
+.next a:hover span{transform:translateX(4px)}
+@media (max-width:760px){.meta{grid-template-columns:1fr 1fr}.note{display:none}.fig svg.ink{display:none}.ba div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rv,.step,.note{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="topblur"></div>
+<a class="back" href="index.html"><i>←</i> Kamal Saloi</a>
+
+<header class="hero" id="top">
+  <div class="col">
+    <h1 class="rv">Dinner Loop</h1>
+    <p class="lede rv">How I designed a way for a marketing team to fill one dinner table with the right people, and turn the evening into meetings.</p>
+    <div class="meta rv">
+      <div><span>Role</span>Product designer, end to end</div>
+      <div><span>Company</span>DelightLoop</div>
+      <div><span>When</span>Nov 30 to Dec 7, 2026</div>
+      <div><span>Made for</span>Desktop and mobile</div>
+    </div>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"h1","x":10,"y":18},{"n":"h2","x":45,"y":18},{"n":"h3","x":71,"y":18}]'>
+    <span class="note" id="h1" style="left:2%;top:6px">get them to say yes</span>
+    <span class="note" id="h2" style="left:36%;top:0">what ships to the venue</span>
+    <span class="note" id="h3" style="left:74%;top:6px">thank you, or we missed you</span>
+    <div class="frame"><img src="assets/dl-plan.jpg" alt="The Dinner Loop plan: Pre, During and Post campaigns"></div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Okay, picture this</h2>
+    <p class="rv">A marketing manager wants sixteen CTOs around two tables at a restaurant in Boston. Not just anyone. People her sales team is actually trying to win.</p>
+    <p class="rv">That's the easy sentence. The hard part is everything around it. Who picks the guests? Who chases the ones who don't reply? Who gets the letters and place cards to the venue on time? And after dessert, how does she show it was worth the money?</p>
+    <p class="rv">DelightLoop already sends gifts, letters, emails and LinkedIn messages through campaigns. So my question was pretty simple: <b>what if a dinner was just a few of those campaigns, strung around one evening?</b> That's the Dinner Loop.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Three people, one dinner</h2>
+    <p class="rv">Before drawing screens, I mapped who does what. The <b>marketing manager</b> builds the loop but doesn't go to the dinner. <b>Salespeople</b> pick guests and host the tables. Our <b>ops team</b> packs and ships everything to the venue.</p>
+    <p class="rv">This is the board I worked from. The dashed purple lines are hand-offs. Hover a person to see their part, drag to move around, and zoom in to read.</p>
+  </div>
+  <div class="wide rv" style="margin-top:40px"><div id="canvas"></div></div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Twist one: where sellers nominate</h2>
+    <p class="rv">My first version was a page a seller could open straight from an email, with no login. A day later, it moved into the app. Now every step reaches the seller as a <b>Task</b>, on desktop or on their phone.</p>
+    <p class="rv">Why? Growth inside the customer's company. If sellers nominated on a landing page, they'd never see the product. As a Task, every nomination brings a seller into DelightLoop itself.</p>
+    <p class="rv">Each task suggests two or three people from the seller's own HubSpot, each with one real reason: a deal they own, or how often they've talked lately. One tap nominates.</p>
+    <p class="rv">And a smaller twist inside that one. At first, a seller only found out someone was already taken when they picked them. Now those people sit greyed out at the bottom, with the name of whoever nominated them, before anyone wastes a tap.</p>
+  </div>
+  <div class="wide fig phone rv" data-arrows='[{"n":"m1","x":40,"y":43,"bend":-1},{"n":"m2","x":75,"y":86}]'>
+    <span class="note" id="m1" style="left:2%;top:34%">a real reason, from<br>their own CRM</span>
+    <span class="note" id="m2" style="left:76%;top:62%">already taken,<br>and by whom</span>
+    <div class="frame"><img src="assets/dl-mobile.jpg" alt="Nominate task on mobile with suggestions from HubSpot"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">The table is the product</h2>
+    <p class="rv">Seating sounds like a small detail. It isn't. Who sits next to whom is the whole reason to host a dinner.</p>
+    <p class="rv">So here's the call I made: <b>the seating chart builds itself.</b> Every time someone says yes, they get a seat by the rules (same company never side by side, each seller sits with their accounts). Then it locks on one date, the day the place cards go to print. Nobody has to do seating, briefs and card approvals in one panicked day.</p>
+    <p class="rv">Every seat also shows that company's open pipeline from the CRM, right on the chart. And if the chart changes after it locks, only the cards that changed get reprinted.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"s1","x":10,"y":57},{"n":"s2","x":54,"y":59},{"n":"s3","x":91,"y":26,"bend":-1}]'>
+    <span class="note" id="s1" style="left:-2%;top:88%">rules, not dragging<br>people around</span>
+    <span class="note" id="s2" style="left:40%;top:92%">open pipeline, on the seat</span>
+    <span class="note" id="s3" style="left:80%;top:0">locks on the print deadline</span>
+    <div class="frame"><img src="assets/dl-seating.jpg" alt="Seating chart with two round tables and pipeline on seats"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">The dinner kit that kept moving</h2>
+    <p class="rv">A dinner needs stuff on the table: a gift at each seat, a letter, place cards. I designed where that "kit" lives three times in two days.</p>
+    <ul class="twist rv" id="twist1">
+      <li><div class="d">Dec 3, morning</div><span class="t">The kit is a step in the loop. Pick the gift, the letter and the cards.</span></li>
+      <li><div class="d">Dec 3, later</div><span class="t">Make it the sequence of a "Welcome at the seat" campaign, like any other campaign.</span></li>
+      <li><div class="d">Dec 3, again</div><span class="t">No. Nobody receives a kit over time, so it isn't a sequence. It's venue logistics. Give it its own step.</span></li>
+      <li class="now"><div class="d">Dec 4, after the review</div><span class="t">The kit step is gone. Letters and gifts are campaigns that ship to the venue, and shipping is tracked in the Stockroom like any other send.</span></li>
+    </ul>
+    <p class="rv">Each version was simpler than the one before. The last one reuses what DelightLoop already had.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Then the whole thing flipped</h2>
+    <p class="rv">On Dec 4 we walked through the prototype and changed the plan. Instead of one big loop with everything built inside it, <b>we build the campaigns first, and the loop just holds them.</b> Each campaign carries a stage: Pre, During or Post. Editing a campaign opens the normal campaign editor, in a new tab.</p>
+    <div class="steps rv" id="steps">
+      <span class="keep">Set up</span><i>›</i><span class="cut">Tables</span><i class="cut">›</i><span class="cut">Dinner kit</span><i class="cut">›</i><span class="keep">Plan</span><i>›</i><span class="keep">Review</span>
+    </div>
+    <p class="rv">Five steps became three. Tables moved into the live loop, where seating actually happens. The kit became campaigns.</p>
+    <p class="rv">Why? We were building the first floor before the pillars. Once the campaigns exist on their own, putting a loop together gets much easier to picture: you're just choosing which campaigns go before, during and after the dinner.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">A few smaller twists</h2>
+    <div class="ba rv">
+      <div><h3>Letters</h3><s>Every guest gets a fully personal letter, written by their seller.</s><p>Letters are templates signed by the host. Gifts and letters work the way they already do in the product, and sellers have nothing to write.</p></div>
+      <div><h3>Thank-yous</h3><s>Sellers review every thank-you within 24 hours.</s><p>Thank-yous go out in each seller's name, with no approval step. Guests who came get a thank-you. Guests who didn't get a "we missed you".</p></div>
+      <div><h3>Goals</h3><s>The goal is meetings booked.</s><p>The loop has one goal, and each campaign can have its own. The final report only shows goals that were actually set, so there are no empty or made-up numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">On the night</h2>
+    <p class="rv">The marketing manager isn't at the dinner. The hosts are. So any host can check guests in from their phone, even with no signal. Search, tap Mark attended, and there's a five-second Undo. Walk-ins get added on the spot, and it all syncs when the phone is back online.</p>
+    <p class="rv">Each place card has <b>one</b> QR code. It opens one page where the guest picks their gift and books a time with their host. Two codes at one seat would just confuse people.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"l1","x":35,"y":28},{"n":"l2","x":14,"y":62,"bend":-1}]'>
+    <span class="note" id="l1" style="left:44%;top:6px">who's arrived, live</span>
+    <span class="note" id="l2" style="left:-3%;top:91%">only the stage that's<br>happening is open</span>
+    <div class="frame"><img src="assets/dl-live.jpg" alt="Live overview on the dinner night"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">After dessert</h2>
+    <p class="rv">When the loop ends, its overview turns into an <b>Impact</b> page: goals, pipeline influenced, meetings held and spend per meeting. A deal only counts as pipeline if it was created or moved forward after that company's first moment at the dinner, within 180 days, and only once.</p>
+    <p class="rv">The final report is a PDF. The marketing manager emails it to leadership herself. We kept that small on purpose, so this could ship sooner.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">What's still open</h2>
+    <p class="rv">Some of this needs new product, not just new screens: a different signer for each guest, a QR code on the letter, moving people to the next campaign the moment they say yes, and stopping invites once every seat is taken. The account-based version, where each company gets one seat, has its own design and its own rules to settle.</p>
+  </div>
+</section>
+
+<div class="col next"><a href="index.html#work"><b>More work</b><span>Back to the list →</span></a></div>
+
+<script type="module">
+import { theme, mountDock } from './shared.js';
+import { mountBoard } from './canvas-board.js';
+theme(false); mountDock({ home: 'index.html', work: 'index.html#work', about: 'index.html#about' });
+
+/* reveal */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+
+/* hand-drawn arrows: from a note to a spot on the screen, drawn when the figure scrolls in */
+const NS = 'http://www.w3.org/2000/svg';
+function drawArrows(fig, animate) {
+  fig.querySelector('svg.ink')?.remove();
+  const svg = document.createElementNS(NS, 'svg'); svg.classList.add('ink'); fig.appendChild(svg);
+  const fb = fig.getBoundingClientRect(), img = fig.querySelector('img').getBoundingClientRect();
+  JSON.parse(fig.dataset.arrows).forEach((a, i) => {
+    const n = document.getElementById(a.n).getBoundingClientRect();
+    const ex = img.left - fb.left + (a.x / 100) * img.width, ey = img.top - fb.top + (a.y / 100) * img.height;
+    const ncx = n.left - fb.left + n.width / 2, ncy = n.top - fb.top + n.height / 2;
+    const above = ncy < ey;
+    let sx = ncx, sy = above ? n.bottom - fb.top + 4 : n.top - fb.top - 4;
+    if (Math.abs(ncy - ey) < 60) { sx = ncx < ex ? n.right - fb.left + 6 : n.left - fb.left - 6; sy = ncy; }
+    const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1, bend = (a.bend || 1) * 0.22 * len;
+    const cx = (sx + ex) / 2 - (dy / len) * bend, cy = (sy + ey) / 2 + (dx / len) * bend;
+    const ang = Math.atan2(ey - cy, ex - cx), h = 10;
+    const head = `M ${ex - h * Math.cos(ang - 0.5)} ${ey - h * Math.sin(ang - 0.5)} L ${ex} ${ey} L ${ex - h * Math.cos(ang + 0.5)} ${ey - h * Math.sin(ang + 0.5)}`;
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`); svg.appendChild(p);
+    const hd = document.createElementNS(NS, 'path'); hd.setAttribute('d', head); svg.appendChild(hd);
+    if (animate) {
+      const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; hd.style.opacity = 0;
+      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 900, delay: 300 + i * 250, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+      hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 1050 + i * 250, fill: 'forwards' });
+    }
+  });
+}
+const figs = [...document.querySelectorAll('.fig[data-arrows]')];
+const fio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target.classList.contains('drawn')) { e.target.classList.add('drawn'); const go = () => drawArrows(e.target, true); e.target.querySelector('img').complete ? setTimeout(go, 200) : e.target.querySelector('img').onload = go; } }), { threshold: 0.35 });
+figs.forEach((f) => fio.observe(f));
+addEventListener('resize', () => figs.filter((f) => f.classList.contains('drawn')).forEach((f) => drawArrows(f, false)));
+
+/* twists strike through; steps shrink */
+const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('on'), 400); tio.unobserve(e.target); } }), { threshold: 0.6 });
+['twist1', 'steps'].forEach((id) => tio.observe(document.getElementById(id)));
+
+mountBoard(document.getElementById('canvas'));
+</script>
+</body>
+</html>
