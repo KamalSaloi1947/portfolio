@@ -80,7 +80,19 @@ footer{padding:96px 0 150px;display:flex;flex-direction:column;gap:56px}
 .reveal{opacity:0;transform:translateY(8px);filter:blur(4px)}
 .reveal.in{opacity:1;transform:none;filter:none;transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}.giant span{transform:none}}
-@media (hover:none){.peek{display:none}.row{grid-template-rows:auto 1fr}.row .more p{opacity:1;transform:none}}
+.tch,.row .thumb{display:none}
+@media (hover:none){.peek{display:none}.row{grid-template-rows:auto 1fr}.row .more p{opacity:1;transform:none}.rows:hover .row{opacity:1}
+  .ptr{display:none}.tch{display:inline}
+  .row .thumb{display:block;margin-top:12px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--line)}
+  .row .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+  .row{padding:16px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}}
+@media (max-width:640px){
+  .intro{padding:88px 0 48px;gap:32px}
+  .row .top{flex-wrap:wrap}.row .top em{width:100%;margin-left:0;order:3}
+  .giant{font-size:15vw;padding:0 12px 10px}.giant .sp{width:.28em}
+  footer{padding:72px 0 130px}
+  .mbox .mx{top:-46px;right:0}
+}
 </style>
 </head>
 <body>
@@ -94,7 +106,7 @@ footer{padding:96px 0 150px;display:flex;flex-direction:column;gap:56px}
   <div class="prose">
     <p class="reveal">I design at <span class="hov"><a class="chip u" href="https://delightloop.com" target="_blank"><img src="https://www.google.com/s2/favicons?domain=delightloop.com&sz=64" alt="">DelightLoop</a><span class="pop prev"><img src="assets/ev-events.jpg" alt=""></span></span>, where B2B teams send <b>gifts</b> and <b>letters</b> to the people they want to meet.</p>
     <p class="reveal">I own product design across all three sides of it: the <b>app</b> where customers run their campaigns, <b>GiftOps</b> where our team prepares every gift and letter, and the <b>portal</b> our print partners use to print and ship them.</p>
-    <p class="reveal">Hover a project to see it, and read the one decision I'd defend first.</p>
+    <p class="reveal"><span class="ptr">Hover</span><span class="tch">Tap</span> a project to see it, and read the one decision I'd defend first.</p>
   </div>
 </div>
 
@@ -117,7 +129,7 @@ document.getElementById('aboutText').innerHTML = ABOUT;
 
 const rows = document.getElementById('rows'), peek = document.getElementById('peek');
 rows.innerHTML = WORK.map((w, i) => w.shots.length
-  ? `<div class="row" data-i="${i}" ${w.id === 'dinner' ? 'data-href="case-dinner-loop.html"' : ''} ${w.loom ? `data-loom="${i}"` : ''}><div class="top"><b>${w.name}</b><span>${w.org}</span><em>${w.soon ? 'Case study soon' : w.lead ? 'Case study' : w.loom ? 'Watch' : 'Screens'} <i>${w.soon ? '' : w.loom ? '▶' : '↗'}</i></em></div><div class="more"><p>${w.line}</p></div></div>`
+  ? `<div class="row" data-i="${i}" ${w.id === 'dinner' ? 'data-href="case-dinner-loop.html"' : ''} ${w.loom ? `data-loom="${i}"` : ''}><div class="top"><b>${w.name}</b><span>${w.org}</span><em>${w.soon ? 'Case study soon' : w.lead ? 'Case study' : w.loom ? 'Watch' : 'Screens'} <i>${w.soon ? '' : w.loom ? '▶' : '↗'}</i></em></div><div class="more"><p>${w.line}</p><div class="thumb"><img src="${src(w.shots[0])}" alt="" loading="lazy"></div></div></div>`
   : `<div class="row mute"><div class="top"><b>${w.name}</b><span>${w.org}</span><em>Screens coming</em></div><div class="more"></div></div>`).join('');
 
 /* preview: follows the cursor smoothly, crossfades between that project's screens */

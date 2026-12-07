@@ -78,7 +78,8 @@ const CSS = `
 .cv-ui button{all:unset;cursor:pointer;min-width:30px;height:30px;padding:0 6px;border-radius:8px;display:grid;place-items:center;transition:background .15s}
 .cv-ui button:hover{background:var(--tray)}
 .cv-ui span{min-width:46px;text-align:center;color:var(--muted)}
-.cv-hint{position:absolute;left:16px;bottom:18px;font:400 13px Inter;color:var(--muted);pointer-events:none}`;
+.cv-hint{position:absolute;left:16px;bottom:18px;font:400 13px Inter;color:var(--muted);pointer-events:none}
+@media (max-width:760px){.cv-wrap{height:440px;border-radius:16px;touch-action:pan-y}.cv-hint{top:12px;bottom:auto;left:12px;font-size:12px}.cv-ui{right:10px;bottom:10px}}`;
 
 const NS = 'http://www.w3.org/2000/svg';
 const md = (t) => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -137,7 +138,8 @@ export function mountBoard(wrap) {
   const ui = document.createElement('div'); ui.className = 'cv-ui';
   ui.innerHTML = '<button data-z="-1" aria-label="Zoom out">−</button><span id="cvz"></span><button data-z="1" aria-label="Zoom in">+</button><button data-fit aria-label="Fit">Fit</button>';
   wrap.appendChild(ui);
-  wrap.insertAdjacentHTML('beforeend', '<div class="cv-hint">Drag to move · pinch or ⌘ scroll to zoom</div>');
+  const small = matchMedia('(max-width:760px)').matches;
+  wrap.insertAdjacentHTML('beforeend', `<div class="cv-hint">${small ? 'Drag sideways to move · + and − to zoom' : 'Drag to move · pinch or ⌘ scroll to zoom'}</div>`);
   const zl = ui.querySelector('#cvz');
   let anim = 0;
   const apply = () => { world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; wrap.style.backgroundSize = `${24 * s}px ${24 * s}px`; wrap.style.backgroundPosition = `${tx}px ${ty}px`; zl.textContent = Math.round(s * 100) + '%'; };
@@ -146,7 +148,7 @@ export function mountBoard(wrap) {
     anim = requestAnimationFrame(step); };
   const zoomAt = (f, cx, cy, ms) => { const ns = Math.min(1.6, Math.max(0.15, s * f)); to(ns, cx - (cx - tx) * (ns / s), cy - (cy - ty) * (ns / s), ms); };
   const fit = (ms) => { const W = wrap.clientWidth, H = wrap.clientHeight, bw = 4140, bh = 1180; const ns = Math.min(W / bw, H / bh) * 0.94; to(ns, (W - bw * ns) / 2, (H - bh * ns) / 2 + 10, ms); };
-  const start = () => { s = 0.5; tx = 10; ty = -6; apply(); };
+  const start = () => { if (small) { s = 0.3; tx = 6; ty = 30; } else { s = 0.5; tx = 10; ty = -6; } apply(); };
   start();
   ui.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fit !== undefined) return fit(); zoomAt(b.dataset.z > 0 ? 1.25 : 0.8, wrap.clientWidth / 2, wrap.clientHeight / 2); });
   wrap.addEventListener('wheel', (e) => {
