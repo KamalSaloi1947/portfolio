@@ -11,6 +11,31 @@
 <title>Dinner Loop · Kamal Saloi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<style>
+.letterfig{position:relative;width:min(440px,calc(100% - 40px));margin:40px auto 0;height:740px}
+.lenv{position:absolute;left:0;right:0;bottom:0;height:300px;perspective:900px}
+.lfront{position:absolute;inset:0;border-radius:10px;background:url(assets/dl-envelope.png) 50% 100%/100% auto no-repeat;z-index:3;box-shadow:0 30px 60px -24px rgba(60,20,140,.5)}
+.lflap{position:absolute;left:0;right:0;top:0;height:150px;transform-origin:50% 0;z-index:4;background:#3A1690;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s cubic-bezier(.23,1,.32,1) .2s,z-index 0s .55s}
+.lcard{position:absolute;left:24px;right:24px;top:10px;aspect-ratio:1;border-radius:6px;overflow:hidden;z-index:2;box-shadow:0 16px 40px -14px rgba(0,0,0,.35);transition:transform 1s cubic-bezier(.23,1,.32,1) .65s}
+.lcard img{display:block;width:100%}
+.letterfig.in .lflap{transform:rotateX(180deg);z-index:1}
+.letterfig.in .lcard{transform:translateY(-410px)}
+.lnote{position:absolute;font:500 22px/1.05 Caveat,cursive;color:var(--purple);opacity:0;transition:opacity .4s 1.6s;white-space:nowrap}
+.letterfig.in .lnote{opacity:1}
+.n1{left:calc(100% + 12px);top:96px}.n2{right:calc(100% + 12px);top:300px}.n3{left:calc(100% + 12px);top:360px}
+.n1::before{content:"← "}.n2::after{content:" →"}.n3::before{content:"← "}
+@media (max-width:760px){.letterfig{height:600px}.lenv{height:240px}.letterfig.in .lcard{transform:translateY(-320px)}.lnote{display:none}}
+.fan{position:relative;height:520px;border-radius:22px;overflow:hidden;margin-top:40px}
+.fan img{position:absolute;left:50%;top:50%;width:min(42%,460px);border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:transform .9s cubic-bezier(.23,1,.32,1),box-shadow .3s;cursor:default;z-index:1}
+.fan.in .c1{transform:translate(-100%,-64%) rotate(-7deg)}
+.fan.in .c2{transform:translate(-50%,-36%) rotate(2deg)}
+.fan.in .c3{transform:translate(0%,-62%) rotate(6deg)}
+.fan.in img:hover{z-index:5;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+.fan.in .c1:hover{transform:translate(-100%,-68%) rotate(0) scale(1.04)}
+.fan.in .c2:hover{transform:translate(-50%,-40%) rotate(0) scale(1.04)}
+.fan.in .c3:hover{transform:translate(0%,-66%) rotate(0) scale(1.04)}
+@media (max-width:760px){.fan{height:420px}.fan img{width:70%}.fan.in .c1{transform:translate(-60%,-95%) rotate(-6deg)}.fan.in .c2{transform:translate(-50%,-50%) rotate(2deg)}.fan.in .c3{transform:translate(-40%,-5%) rotate(5deg)}}
+</style>
 </head>
 <body>
 <div class="topblur"></div>
@@ -57,7 +82,7 @@
   <div class="col">
     <h2 class="rv">Twist one: where sellers nominate</h2>
     <p class="rv">My first version was a page a seller could open straight from an email, with no login. A day later, it moved into the app. Now every step reaches the seller as a <b>Task</b>, on desktop or on their phone.</p>
-    <p class="rv">Why? Growth inside the customer's company. If sellers nominated on a landing page, they'd never see the product. As a Task, every nomination brings a seller into DelightLoop itself.</p>
+    <p class="rv">The reason is growth inside the customer's company. If sellers nominated on a landing page, they'd never see the product. As a Task, every nomination brings a seller into DelightLoop itself.</p>
     <p class="rv">Each task suggests two or three people from the seller's own HubSpot, each with one real reason: a deal they own, or how often they've talked lately. One tap nominates.</p>
     <p class="rv">And a smaller twist inside that one. At first, a seller only found out someone was already taken when they picked them. Now those people sit greyed out at the bottom, with the name of whoever nominated them, before anyone wastes a tap.</p>
   </div>
@@ -105,7 +130,15 @@
       <span class="keep">Set up</span><i>›</i><span class="cut">Tables</span><i class="cut">›</i><span class="cut">Dinner kit</span><i class="cut">›</i><span class="keep">Plan</span><i>›</i><span class="keep">Review</span>
     </div>
     <p class="rv">Five steps became three. Tables moved into the live loop, where seating actually happens. The kit became campaigns.</p>
-    <p class="rv">Why? We were building the first floor before the pillars. Once the campaigns exist on their own, putting a loop together gets much easier to picture: you're just choosing which campaigns go before, during and after the dinner.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"p1","x":30,"y":20},{"n":"p2","x":59,"y":44,"bend":-1},{"n":"p3","x":69,"y":15}]'>
+    <span class="note" id="p1" style="left:4%;top:0">every campaign has its own switch</span>
+    <span class="note" id="p2" style="left:40%;top:96%">off by default, one tap to add</span>
+    <span class="note" id="p3" style="left:74%;top:0">before, during, after</span>
+    <div class="frame"><div style="aspect-ratio:1440/950;overflow:hidden;border-radius:12px 12px 0 0"><img src="assets/dl-template.jpg" alt="Dinner Loop template preview with Pre, During and Post campaigns" style="border-radius:0"></div></div>
+  </div>
+  <div class="col">
+    <p class="rv">We were building the first floor before the pillars. Once the campaigns exist on their own, putting a loop together gets much easier to picture: you're just choosing which campaigns go before, during and after the dinner.</p>
   </div>
 </section>
 
@@ -139,13 +172,39 @@
     <p class="rv">When the loop ends, its overview turns into an <b>Impact</b> page: goals, pipeline influenced, meetings held and spend per meeting. A deal only counts as pipeline if it was created or moved forward after that company's first moment at the dinner, within 180 days, and only once.</p>
     <p class="rv">The final report is a PDF. The marketing manager emails it to leadership herself. We kept that small on purpose, so this could ship sooner.</p>
   </div>
+  <div class="wide fig rv" data-arrows='[{"n":"i1","x":10,"y":22},{"n":"i2","x":82,"y":37},{"n":"i3","x":90,"y":86,"bend":-1}]'>
+    <span class="note" id="i1" style="left:2%;top:0">the loop's goal comes first</span>
+    <span class="note" id="i2" style="left:72%;top:0">what each meeting cost</span>
+    <span class="note" id="i3" style="left:58%;top:96%">and how pipeline is counted</span>
+    <div class="frame"><img src="assets/dl-impact.jpg" alt="Impact page after the loop ends: goals, pipeline, meetings held, spend"></div>
+  </div>
+  <div class="col">
+  </div>
 </section>
 
 <section>
   <div class="col">
-    <h2 class="rv">What's still open</h2>
-    <p class="rv">Some of this needs new product, not just new screens: a different signer for each guest, a QR code on the letter, moving people to the next campaign the moment they say yes, and stopping invites once every seat is taken. The account-based version, where each company gets one seat, has its own design and its own rules to settle.</p>
+    <h2 class="rv">The letter on the seat</h2>
+    <p class="rv">Every guest finds a letter waiting for them. It's a template, but it reads like a note: their name, a line written in handwriting, and the host's signature. The QR code opens their own page, where they pick a thank-you gift and book a time with their host.</p>
   </div>
+  <div class="letterfig rv" id="letterfig">
+    <div class="lenv"><div class="lcard"><img src="assets/dl-postcard.png" alt="DelightLoop postcard: Hi Sarah, the dinner table is set for ten security leaders. I saved you a seat. Signed Pinkesh, with a QR code"></div><div class="lfront"></div><div class="lflap"></div></div>
+    <span class="lnote n1">their name, in handwriting</span>
+    <span class="lnote n2">signed by their host</span>
+    <span class="lnote n3">opens their own page</span>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Oh, and I design the letters too</h2>
+    <p class="rv">Not just the screens that send them. These are three directions for HighRadius's Radiance 27 invite, each one a ticket made out to one guest.</p>
+  </div>
+  <div class="wide rv"><div class="shaded fan" data-palette="vivid" id="fan">
+    <img class="c1" src="assets/letter-matchday.jpg" alt="Radiance 27 Matchday invite card">
+    <img class="c2" src="assets/letter-onenight.jpg" alt="Radiance 27 One Night Only invite card">
+    <img class="c3" src="assets/letter-pass.jpg" alt="Radiance 27 The Pass invite card">
+  </div></div>
 </section>
 
 <div class="col next"><a href="case-event-creation.html"><b>Event creation</b><span>Next case study →</span></a></div>
@@ -157,6 +216,8 @@ import { mountCase } from './case.js';
 theme(false); mountDock({ home: 'index.html', work: 'index.html#work', about: 'index.html#about' });
 
 mountCase();
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }, { threshold: 0.5 }).observe(document.getElementById('letterfig'));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(document.getElementById('fan'));
 mountBoard(document.getElementById('canvas'));
 </script>
 </body>

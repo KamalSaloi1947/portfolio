@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Kamal Saloi dropped out of college in India, lost a year, taught himself product design, and ended up owning design at DelightLoop.">
+<link rel="icon" href="/favicon.ico">
+<title>About · Kamal Saloi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.me{width:120px;height:150px;border-radius:12px;object-fit:cover;object-position:50% 20%;transform:rotate(-3deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.big{font:500 22px/1.45 Inter;letter-spacing:-.015em;color:var(--ink)}
+.say{font-size:19px;line-height:1.7;color:var(--ink)}
+.beat{font:600 24px/1.35 Inter;letter-spacing:-.025em;color:var(--ink);padding-top:14px}
+.aside{font:500 24px/1.1 Caveat,cursive;color:var(--purple);transform:rotate(-1.5deg);transform-origin:left;padding:0 0 14px 4px}
+.turn{font:500 26px/1.1 Caveat,cursive;color:var(--purple)}
+section .col{gap:22px}
+.sketch{position:relative;width:min(380px,100%);aspect-ratio:1;margin:0}
+.sketch img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 90%;transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
+.sketch .s2{opacity:0;transform:scale(1.02)}
+.sketch:hover .s1{opacity:0}.sketch:hover .s2{opacity:1;transform:none}
+.sketch.in{animation:ink 1s cubic-bezier(.23,1,.32,1) both}.sketch .s1,.sketch .s2{animation:breathe 4s ease-in-out infinite}
+.sketch .dots{position:absolute;left:58%;top:2%;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.sketch .dots i{width:10px;height:10px;border-radius:50%;background:var(--purple);opacity:.25}
+.sketch:hover .dots{opacity:1}.sketch:hover .dots i{animation:think 1.2s ease-in-out infinite}
+.sketch:hover .dots i:nth-child(2){animation-delay:.2s}.sketch:hover .dots i:nth-child(3){animation-delay:.4s}
+@keyframes think{0%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-6px)}}
+.sketch figcaption{position:absolute;right:-8px;bottom:-30px;font:500 20px Caveat,cursive;color:var(--purple)}
+@keyframes ink{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes breathe{50%{transform:translateY(-4px) rotate(-.4deg)}}
+.graph{position:relative;width:min(520px,calc(100% - 40px));margin:10px auto 0}
+.graph img{display:block;width:100%;border-radius:16px}
+.graph svg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1600/1390;overflow:visible;pointer-events:none}
+.graph svg .ink,.graph svg .ink *{fill:none;stroke:var(--purple);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.graph .tag{position:absolute;left:58%;top:84%;font:600 26px/1 Caveat,cursive;color:var(--purple);transform:rotate(-4deg);opacity:0;transition:opacity .4s ease 1.8s}
+.graph.in .tag{opacity:1}
+.graph figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+@media (hover:none){.sketch .dots{position:absolute;left:58%;top:2%;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.sketch .dots i{width:10px;height:10px;border-radius:50%;background:var(--purple);opacity:.25}
+.sketch:hover .dots{opacity:1}.sketch:hover .dots i{animation:think 1.2s ease-in-out infinite}
+.sketch:hover .dots i:nth-child(2){animation-delay:.2s}.sketch:hover .dots i:nth-child(3){animation-delay:.4s}
+@keyframes think{0%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-6px)}}
+.sketch figcaption{display:none}}
+@media (max-width:760px){.graph .tag{font-size:18px;left:54%;top:84%}}
+@media (prefers-reduced-motion:reduce){.sketch img{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="topblur"></div>
+<a class="back" href="index.html"><i>←</i> Kamal Saloi</a>
+
+<header class="hero" id="top">
+  <div class="col">
+    <img class="me rv" src="assets/Kamal.webp" alt="Kamal Saloi">
+    <h1 class="rv">The longer story</h1>
+    <p class="lede rv">Steve Jobs dropped out. Mark Zuckerberg dropped out.</p>
+    <p class="say rv">So when I thought about dropping out of college… yeah, that's exactly who I pictured. Hoodie. Garage. A billion dollars.</p>
+    <p class="aside rv">spoiler: there was no garage</p>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Dropping out</h2>
+    <p class="say rv">Quick context if you're not from India.</p>
+    <p class="say rv">In the US, dropping out is chapter one of a founder story. In India, it's the thing relatives bring up at every family function. Nobody asks what you're building anymore. They ask what went wrong.</p>
+    <p class="say rv">But… I did it anyway. College here is mostly theory. Pages and pages of it. And almost none of it helps you in real life.</p>
+    <p class="aside rv">still stand by that one</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">The first try</h2>
+    <p class="say rv">So a friend from college and I started a content agency. And it kind of worked, for a bit. We got a couple of clients and grew to a team of six. Six people. I genuinely felt like a CEO.</p>
+    <p class="beat rv">Then the clients dropped their contracts.</p>
+    <p class="aside rv">…yeah.</p>
+    <p class="say rv">We hustled for three more months. Nothing came. So we packed up, and I moved back to my hometown.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">The bad six months</h2>
+    <p class="say rv">Okay. This part isn't fun, but it's real.</p>
+    <p class="say rv">For about six months I did… nothing. Drinking. Scrolling. Days just disappearing.</p>
+    <p class="beat rv">Then I got diagnosed with hepatitis.</p>
+    <p class="aside rv">not the plot twist I wanted</p>
+    <p class="say rv">I'd signed up for an online degree too, but deep down I knew. This wasn't taking me anywhere.</p>
+    <p class="say rv">So one day I just stopped. All of it. At once. And picked one thing to get really, really good at.</p>
+    <p class="turn rv">that thing was product design ↓</p>
+    <figure class="sketch rv" aria-label="An illustration of me sketching a user flow. Hover and I start thinking instead.">
+      <img class="s1" src="assets/me-sketching.svg" alt="Illustration of Kamal sketching a user flow on the floor">
+      <img class="s2" src="assets/me-thinking.svg" alt="Illustration of Kamal looking up, thinking">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <figcaption>hover, I'm thinking about it</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Why design, though?</h2>
+    <p class="say rv">ChatGPT told me it was safer from AI than most jobs… yeaaah, that was the actual reason. I'm not kidding.</p>
+    <p class="say rv">Here's how that aged.</p>
+  </div>
+  <figure class="graph rv" id="graph">
+    <img src="assets/design-roles-graph.jpg" alt="Chart of the fastest growing roles from 2025 to 2026. Design open roles are down 18 percent.">
+    <svg viewBox="0 0 1600 1390" aria-hidden="true">
+      <path class="ink" d="M1255 962 C1330 948 1512 952 1522 1000 C1532 1050 1420 1072 1310 1064 C1228 1057 1212 1002 1252 968"/>
+      <path class="ink" d="M1000 1228 C1080 1200 1170 1140 1240 1068"/>
+      <path class="ink" d="M1203 1070 L1242 1066 L1236 1105"/>
+      <g class="ink" transform="translate(905 1265)">
+        <circle cx="0" cy="0" r="46"/>
+        <path d="M-28 -24 L-10 -15 M28 -24 L10 -15"/>
+        <circle cx="-15" cy="-2" r="4"/><circle cx="15" cy="-2" r="4"/>
+        <path d="M-20 24 C-12 16 -4 30 4 22 C10 16 16 26 20 22"/>
+        <path d="M46 -34 C54 -22 54 -12 47 -8 C40 -12 40 -22 46 -34 Z"/>
+      </g>
+    </svg>
+    <span class="tag">that's us. −18%.</span>
+    <figcaption>Source: TrueUp, via Lenny's Newsletter</figcaption>
+  </figure>
+  <div class="col" style="padding-top:28px">
+    <p class="aside rv">…yeah, that's what I thought tbh</p>
+    <p class="say rv">But I'd already started, so. I taught myself. AI explained the principles, and I practised them in Figma the same day.</p>
+    <p class="say rv">Then I started messaging startup founders for freelance work. The plan was to work from a beach somewhere with my laptop and no boss.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Life had other plans</h2>
+    <p class="say rv">One of the founders I pitched didn't want a freelancer. They hired me full time, as the only product designer at a B2B startup.</p>
+    <p class="say rv">Over nine months I shaped the design of the whole platform. And I leaned on AI. A lot.</p>
+    <p class="beat rv">That work looked so generic that none of it is in this portfolio.</p>
+    <p class="aside rv">not even one screen</p>
+    <p class="say rv">So I flipped it. My judgment decides what we build and why. AI helps me make it. That's when the work started looking like mine.</p>
+    <p class="say rv">And then… the company stopped making enough money to keep going. I left before it got worse.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Which brings us here</h2>
+    <p class="big rv">Today I own product design at DelightLoop, across the app customers run campaigns in, GiftOps where our team prepares every gift and letter, and the portal our print partners use.</p>
+    <p class="say rv">I still care more about the UX than the pixels: the decisions, the flows, what happens when something breaks. You can see it in the <a href="case-dinner-loop.html">Dinner Loop</a> and <a href="case-event-creation.html">Event creation</a> stories.</p>
+    <p class="aside rv">no beach yet. working on it.</p>
+  </div>
+</section>
+
+<div class="col next"><a href="index.html#work"><b>See the work</b><span>Back to the list →</span></a></div>
+
+<script type="module">
+import { theme, mountDock } from './shared.js';
+import { mountCase } from './case.js';
+theme(false); mountDock({ home: 'index.html', work: 'index.html#work', about: 'about.html' });
+mountCase();
+/* draw my ink on the graph when it scrolls in */
+const g = document.getElementById('graph');
+const strokes = [...g.querySelectorAll('svg path, svg circle')];
+strokes.forEach((p) => { const L = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); g.classList.add('in');
+  strokes.forEach((p, i) => p.animate([{ strokeDashoffset: p.style.strokeDashoffset }, { strokeDashoffset: 0 }], { duration: 650, delay: 300 + i * 150, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' }));
+}, { threshold: 0.4 }).observe(g);
+</script>
+</body>
+</html>

@@ -1,4 +1,6 @@
+import { mountShaders } from './shader.js';
 export function mountCase() {
+mountShaders('.fig .frame, .shaded');
 /* reveal */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
 document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
