@@ -166,6 +166,7 @@ const ICON = {
   home: '<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
   work: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M9 6V4h6v2"/>',
   about: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  cv: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 };
 export function theme(defaultDark = false) {
@@ -175,7 +176,7 @@ export function theme(defaultDark = false) {
 export function mountDock({ home = '#top', work = '#work', about = '#about' } = {}) {
   document.head.insertAdjacentHTML('beforeend', `<style>${DOCK_CSS}</style>`);
   const link = (href, k, tip) => `<a href="${href}" data-press><svg viewBox="0 0 24 24">${ICON[k]}</svg><span class="tip">${tip}</span></a>`;
-  document.body.insertAdjacentHTML('beforeend', `<nav class="dock" id="dock">${link(home, 'home', 'Home')}${link(work, 'work', 'Work')}${link(about, 'about', 'About')}${link('https://www.linkedin.com/in/kamal-saloi-01731b342/', 'mail', 'LinkedIn')}<span class="sep"></span>
+  document.body.insertAdjacentHTML('beforeend', `<nav class="dock" id="dock">${link(home, 'home', 'Home')}${link(work, 'work', 'Work')}${link(about, 'about', 'About')}${link('resume.html', 'cv', 'Resume')}${link('https://www.linkedin.com/in/kamal-saloi-01731b342/', 'mail', 'LinkedIn')}<span class="sep"></span>
     <button id="themeBtn" data-press><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tip"></span></button></nav>`);
   const dock = document.getElementById('dock'), btn = document.getElementById('themeBtn');
   const label = () => (btn.querySelector('.tip').textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark');

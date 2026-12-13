@@ -40,6 +40,9 @@
 .fan.in .c1:hover{transform:translate(-100%,-68%) rotate(0) scale(1.04)}
 .fan.in .c2:hover{transform:translate(-50%,-40%) rotate(0) scale(1.04)}
 .fan.in .c3:hover{transform:translate(0%,-66%) rotate(0) scale(1.04)}
+.scatter{position:relative;display:flex;flex-wrap:wrap;gap:10px 12px;padding:8px 0}
+.scatter span{padding:6px 12px;border-radius:999px;background:var(--tray);font-size:15px;color:var(--ink2);white-space:nowrap;}
+.scatter span:nth-child(odd){transform:rotate(-2deg) translateY(3px)}.scatter span:nth-child(3n){transform:rotate(2.5deg) translateY(-4px)}
 @media (max-width:760px){.fan{height:420px}.fan img{width:70%}.fan.in .c1{transform:translate(-60%,-95%) rotate(-6deg)}.fan.in .c2{transform:translate(-50%,-50%) rotate(2deg)}.fan.in .c3{transform:translate(-40%,-5%) rotate(5deg)}}
 </style>
 </head>
@@ -50,7 +53,7 @@
 <header class="hero" id="top">
   <div class="col">
     <h1 class="rv">Dinner Loop</h1>
-    <p class="lede rv">How I designed a way for a marketing team to fill one dinner table with the right people, and turn the evening into meetings.</p>
+    <p class="lede rv">One place to run a business dinner, from picking the right guests to booking meetings with them afterwards.</p>
     <div class="meta rv">
       <div><span>Role</span>Product designer, end to end</div>
       <div><span>Company</span>DelightLoop</div>
@@ -69,17 +72,37 @@
 <section>
   <div class="col">
     <h2 class="rv">Okay, picture this</h2>
-    <p class="rv">A marketing manager wants sixteen CTOs around two tables at a restaurant in Boston. Not just anyone. People her sales team is actually trying to win.</p>
-    <p class="rv">That's the easy sentence. The hard part is everything around it. Who picks the guests? Who chases the ones who don't reply? Who gets the letters and place cards to the venue on time? And after dessert, how does she show it was worth the money?</p>
-    <p class="rv">DelightLoop already sends gifts, letters, emails and LinkedIn messages through campaigns. So my question was pretty simple: <b>what if a dinner was just a few of those campaigns, strung around one evening?</b> That's the Dinner Loop.</p>
+    <p class="rv">Companies that sell to other companies often host small private dinners. Sixteen people at a good restaurant in Boston: a few of their own salespeople, and senior people from companies they'd love to sell to. Here, say, CTOs.</p>
+    <p class="rv">Nobody signs a contract over dessert. The dinner is there to start a real conversation. The hope is that it leads to a meeting, the meeting to a deal, and the deal to revenue.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">How it's done today</h2>
+    <p class="rv">Usually one marketing manager runs the whole thing, and it's spread across a lot of places:</p>
+    <div class="scatter rv">
+      <span>a spreadsheet of names</span><span>emails asking sellers who to invite</span><span>an invite tool</span><span>chasing replies by hand</span><span>a gift vendor</span><span>a printer for place cards</span><span>seating in a doc</span><span>a paper check-in list</span><span>thank-you emails</span><span>digging through the CRM for results</span>
+    </div>
+    <p class="rv">None of these know about each other. If a guest drops out, she has to fix the spreadsheet, the seating, the place cards and the gift order separately. Afterwards, it's hard to prove the dinner led to anything.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">What the Dinner Loop solves</h2>
+    <p class="rv">DelightLoop already sends gifts, printed letters, emails and LinkedIn messages. A batch of those, sent to a group of people over a few days, is called a <b>campaign</b>.</p>
+    <p class="rv">So my idea was simple: <b>a dinner is just a few campaigns arranged around one evening.</b> One before it to get people to say yes, one on the night for what's waiting at their seat, and one after it to say thank you and book a meeting.</p>
+    <p class="rv">The Dinner Loop is a ready-made plan for that. The marketing manager doesn't have to juggle separate campaigns, gift inventory or what needs to reach the venue. It all lives in one place, from bringing people in to booking meetings.</p>
+    <p class="rv">The deals themselves are tracked in the CRM, the tool the sales team uses for customers and deals. That part happens outside DelightLoop, but the loop is what gets the right people to the table so it can happen.</p>
   </div>
 </section>
 
 <section>
   <div class="col">
     <h2 class="rv">Three people, one dinner</h2>
-    <p class="rv">Before drawing screens, I mapped who does what. The <b>marketing manager</b> builds the loop but doesn't go to the dinner. <b>Salespeople</b> pick guests and host the tables. Our <b>ops team</b> packs and ships everything to the venue.</p>
-    <p class="rv">This is the board I worked from. The dashed purple lines are hand-offs. Hover a person to see their part, drag to move around, and zoom in to read.</p>
+    <p class="rv">Before drawing screens, I mapped who does what. The <b>marketing manager</b> builds the loop but doesn't go to the dinner. <b>Salespeople</b> pick guests and host the tables. <b>Partner ops</b>, the warehouse DelightLoop works with, prints the letters and place cards, packs them, ships the kit to the venue, and later ships each guest the gift they picked.</p>
+    <p class="rv">This is the board I worked from. The dashed purple lines are hand-offs. Hover a role to see its part, drag to move around, and zoom in to read.</p>
   </div>
   <div class="wide rv" style="margin-top:40px"><div id="canvas"></div></div>
 </section>
@@ -87,15 +110,15 @@
 <section>
   <div class="col">
     <h2 class="rv">Twist one: where sellers nominate</h2>
-    <p class="rv">My first version was a page a seller could open straight from an email, with no login. A day later, it moved into the app. Now every step reaches the seller as a <b>Task</b>, on desktop or on their phone.</p>
+    <p class="rv">My first version was a page a seller could open straight from an email, with no login. A day later, it moved into the app. Now every step reaches the seller as a <b>Task</b>, a to-do inside DelightLoop, on desktop or on their phone.</p>
     <p class="rv">The reason is growth inside the customer's company. If sellers nominated on a landing page, they'd never see the product. As a Task, every nomination brings a seller into DelightLoop itself.</p>
-    <p class="rv">Each task suggests two or three people from the seller's own HubSpot, each with one real reason: a deal they own, or how often they've talked lately. One tap nominates.</p>
+    <p class="rv">Each task suggests two or three people from the seller's own CRM, each with one real reason: a deal they own, or how often they've talked lately. One tap nominates.</p>
     <p class="rv">And a smaller twist inside that one. At first, a seller only found out someone was already taken when they picked them. Now those people sit greyed out at the bottom, with the name of whoever nominated them, before anyone wastes a tap.</p>
   </div>
   <div class="wide fig phone rv" data-arrows='[{"n":"m1","x":40,"y":43,"bend":-1},{"n":"m2","x":75,"y":86}]'>
     <span class="note" id="m1" style="left:2%;top:34%">a real reason, from <br>their own CRM</span>
     <span class="note" id="m2" style="left:76%;top:62%">already taken, <br>and by whom</span>
-    <div class="frame"><img src="assets/dl-mobile.jpg" alt="Nominate task on mobile with suggestions from HubSpot"></div>
+    <div class="frame"><img src="assets/dl-mobile.jpg" alt="Nominate task on mobile with suggestions from their CRM"></div>
   </div>
 </section>
 
@@ -104,7 +127,7 @@
     <h2 class="rv">The table is the product</h2>
     <p class="rv">Seating sounds like a small detail. It isn't. Who sits next to whom is the whole reason to host a dinner.</p>
     <p class="rv">So here's the call I made: <b>the seating chart builds itself.</b> Every time someone says yes, they get a seat by the rules (same company never side by side, each seller sits with their accounts). Then it locks on one date, the day the place cards go to print. Nobody has to do seating, briefs and card approvals in one panicked day.</p>
-    <p class="rv">Every seat also shows that company's open pipeline from the CRM, right on the chart. And if the chart changes after it locks, only the cards that changed get reprinted.</p>
+    <p class="rv">Every seat also shows that company's <b>open pipeline</b>, the value of deals the sales team is still working on with them, right on the chart. And if the chart changes after it locks, only the cards that changed get reprinted.</p>
   </div>
   <div class="wide fig rv" data-arrows='[{"n":"s1","x":10,"y":57},{"n":"s2","x":54,"y":59},{"n":"s3","x":91,"y":26,"bend":-1}]'>
     <span class="note" id="s1" style="left:-2%;top:88%">rules, not dragging <br>people around</span>
@@ -120,9 +143,9 @@
     <p class="rv">A dinner needs stuff on the table: a gift at each seat, a letter, place cards. I designed where that "kit" lives three times in two days.</p>
     <ul class="twist rv" id="twist1">
       <li><div class="d">Dec 3, morning</div><span class="t">The kit is a step in the loop. Pick the gift, the letter and the cards.</span></li>
-      <li><div class="d">Dec 3, later</div><span class="t">Make it the sequence of a "Welcome at the seat" campaign, like any other campaign.</span></li>
-      <li><div class="d">Dec 3, again</div><span class="t">No. Nobody receives a kit over time, so it isn't a sequence. It's venue logistics. Give it its own step.</span></li>
-      <li class="now"><div class="d">Dec 4, after the review</div><span class="t">The kit step is gone. Letters and gifts are campaigns that ship to the venue, and shipping is tracked in the Stockroom like any other send.</span></li>
+      <li><div class="d">Dec 3, later</div><span class="t">Make it a "Welcome at the seat" campaign, like any other campaign.</span></li>
+      <li><div class="d">Dec 3, again</div><span class="t">No. Nobody receives a kit over several days, so it isn't a campaign. It's venue logistics. Give it its own step.</span></li>
+      <li class="now"><div class="d">Dec 4, after the review</div><span class="t">The kit step is gone. Letters and gifts are campaigns that ship to the venue, and shipping is tracked in the Stockroom, where gift inventory lives, like any other send.</span></li>
     </ul>
     <p class="rv">Each version was simpler than the one before. The last one reuses what DelightLoop already had.</p>
   </div>
@@ -175,7 +198,7 @@
 <section>
   <div class="col">
     <h2 class="rv">After dessert</h2>
-    <p class="rv">When the loop ends, its overview turns into an <b>Impact</b> page: goals, pipeline influenced, meetings held and spend per meeting. A deal only counts as pipeline if it was created or moved forward after that company's first moment at the dinner, within 180 days, and only once.</p>
+    <p class="rv">When the loop ends, its overview turns into an <b>Impact</b> page: goals, pipeline influenced (deals the dinner helped move), meetings held and spend per meeting. A deal only counts as pipeline if it was created or moved forward after that company's first moment at the dinner, within 180 days, and only once.</p>
     <p class="rv">The final report is a PDF. The marketing manager emails it to leadership herself. We kept that small on purpose, so this could ship sooner.</p>
   </div>
   <div class="wide fig rv" data-arrows='[{"n":"i1","x":10,"y":22},{"n":"i2","x":82,"y":37},{"n":"i3","x":90,"y":86,"bend":-1}]'>

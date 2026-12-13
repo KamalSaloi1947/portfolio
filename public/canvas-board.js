@@ -4,10 +4,10 @@ const B = {
   frames: [['Set up', -24, -60, 1228, 840], ['Before the dinner', 1220, -60, 1452, 840], ['At the dinner', 2708, -60, 232, 840], ['After', 2980, -60, 772, 840]],
   texts: [
     { x: -300, y: -300, size: 'title', t: 'Dinner loop · who does what' },
-    { x: -300, y: -232, w: 1100, t: 'Three parties run a dinner loop. The marketing manager (purple) builds the loop from a template, plans 7 campaigns, and reads the impact. She doesn\'t go to the dinner. Salespeople (blue) nominate guests, host a table with their brief, and follow up. DelightLoop ops (green) ships the kit to the venue, and later ships each guest the gift they picked at the table. Dashed arrows are hand-offs.' },
-    { x: -300, y: 68, w: 240, lane: 'p', t: '**Marketing manager**\nCamila Reyes · Zendesk · not at the dinner · desktop' },
+    { x: -300, y: -232, w: 1100, t: 'Three parties run a dinner loop. The marketing manager (purple) builds the loop from a template, plans 7 campaigns, and reads the impact. She doesn\'t go to the dinner. Salespeople (blue) nominate guests, host a table with their brief, and follow up. Partner ops (green), the warehouse, prints and ships the kit to the venue, and later ships each guest the gift they picked at the table. Dashed arrows are hand-offs.' },
+    { x: -300, y: 68, w: 240, lane: 'p', t: '**Marketing manager**\nCamila Reyes · not at the dinner · desktop' },
     { x: -300, y: 408, w: 240, lane: 's', t: '**Salesperson**\nRiya Shah, Tom Becker, Alex Lee · hosts from the event · mobile' },
-    { x: -300, y: 628, w: 240, lane: 'o', t: '**DelightLoop ops**\nthe warehouse · Stockroom' },
+    { x: -300, y: 628, w: 240, lane: 'o', t: '**Partner ops**\nthe warehouse that prints, packs and ships' },
   ],
   shapes: {
     e9: ['p', 'pill', 0, -10, 184, 76, 'From the dinner\nSave and review loop'],
@@ -25,7 +25,7 @@ const B = {
     e22: ['p', 'r', 3248, 60, 184, 112, 'Read the impact\nattended vs goal, pipeline, new accounts'],
     e23: ['p', 'r', 3492, 60, 184, 112, 'Final report\nDownload PDF · Camila emails it to leadership herself'],
     e24: ['s', 'r', 1244, 400, 184, 76, 'Nomination task\nemail, no signup'],
-    e25: ['s', 'r', 1488, 400, 184, 137, 'Pick from suggestions\n2–3 from HubSpot, why they\'re close · one-click Nominate'],
+    e25: ['s', 'r', 1488, 400, 184, 137, 'Pick from suggestions\n2–3 from their CRM, why they\'re close · one-click Nominate'],
     e26: ['s', 'r', 1732, 400, 184, 137, 'Send your own link\nSurface link + ready email, LinkedIn, WhatsApp · opens the app'],
     e27: ['s', 'r', 1976, 400, 184, 76, 'Guest says no\nseat reopens'],
     e28: ['s', 'r', 2220, 400, 184, 137, 'Get your brief\nemail at lock · Download PDF · see the full table'],
