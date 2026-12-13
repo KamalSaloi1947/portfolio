@@ -1,13 +1,14 @@
 /* A pan-and-zoom canvas that draws Kamal's "Dinner loop · who does what" board,
    with its exact positions, words and hand-offs. */
 const B = {
-  frames: [['Set up', -24, -60, 1228, 840], ['Before the dinner', 1220, -60, 1452, 840], ['At the dinner', 2708, -60, 232, 840], ['After', 2980, -60, 772, 840]],
+  frames: [['Set up', -24, -60, 1228, 1060], ['Before the dinner', 1220, -60, 1452, 1060], ['At the dinner', 2708, -60, 232, 1060], ['After', 2980, -60, 772, 1060]],
   texts: [
     { x: -300, y: -300, size: 'title', t: 'Dinner loop · who does what' },
-    { x: -300, y: -232, w: 1100, t: 'Three parties run a dinner loop. The marketing manager (purple) builds the loop from a template, plans 7 campaigns, and reads the impact. She doesn\'t go to the dinner. Salespeople (blue) nominate guests, host a table with their brief, and follow up. Partner ops (green), the warehouse, prints and ships the kit to the venue, and later ships each guest the gift they picked at the table. Dashed arrows are hand-offs.' },
+    { x: -300, y: -232, w: 1100, t: 'Four parties run a dinner loop. The marketing manager (purple) builds the loop from a template, plans 7 campaigns, and reads the impact. She doesn\'t go to the dinner. Salespeople (blue) nominate guests, host a table with their brief, and follow up. Campaign ops (green), DelightLoop\'s own team, gets the print files and shipments ready. Partner ops (orange), the print and warehouse partner, prints, packs and ships the kit, and later ships each guest the gift they picked. Dashed arrows are hand-offs.' },
     { x: -300, y: 68, w: 240, lane: 'p', t: '**Marketing manager**\nCamila Reyes · not at the dinner · desktop' },
     { x: -300, y: 408, w: 240, lane: 's', t: '**Salesperson**\nRiya Shah, Tom Becker, Alex Lee · hosts from the event · mobile' },
-    { x: -300, y: 628, w: 240, lane: 'o', t: '**Partner ops**\nthe warehouse that prints, packs and ships' },
+    { x: -300, y: 628, w: 240, lane: 'o', t: '**Campaign ops**\nDelightLoop\'s own team · Stockroom' },
+    { x: -300, y: 848, w: 240, lane: 'w', t: '**Partner ops**\nthe print and warehouse partner' },
   ],
   shapes: {
     e9: ['p', 'pill', 0, -10, 184, 76, 'From the dinner\nSave and review loop'],
@@ -33,9 +34,12 @@ const B = {
     e29: ['s', 'r', 2732, 400, 184, 137, 'Host your table\ncheck guests in on your phone · seat card QR opens Pick your gift'],
     e30: ['s', 'r', 3004, 400, 184, 76, 'Follow up as yourself\nthank-you from you'],
     e31: ['s', 'r', 3248, 400, 184, 76, 'Book the meeting\ncounts in impact'],
-    e69: ['o', 'r', 2464, 620, 184, 112, 'Kit packed in the warehouse\nseat cards · letters · host briefs'],
-    e70: ['o', 'r', 2732, 620, 184, 96, 'Event Ship to Mooo\nships Feb 15 · arrives Feb 17 · host signs'],
-    e78: ['o', 'r', 3004, 620, 184, 137, 'Gift ships home\nthe one they picked at the table · with the thank-you'],
+    e69: ['o', 'r', 2464, 620, 184, 112, 'Print files ready\nseat cards · letters · host briefs'],
+    e70: ['o', 'r', 2732, 620, 184, 112, 'Event Ship to Mooo\ntracked in Stockroom · arrives Feb 17 · host signs'],
+    e78: ['o', 'r', 3004, 620, 184, 112, 'Gift order placed\nthe one each guest picked at the table'],
+    e80: ['w', 'r', 2464, 840, 184, 96, 'Print and pack\nletters, place cards, the kit'],
+    e81: ['w', 'r', 2732, 840, 184, 76, 'Ship to the venue\nships Feb 15'],
+    e82: ['w', 'r', 3004, 840, 184, 96, 'Gift ships home\nwith the thank-you'],
   },
   // from, fromSide, to, toSide, dashed, label, both heads
   arrows: [
@@ -43,10 +47,11 @@ const B = {
     ['e13', 'right', 'e16', 'left'], ['e16', 'right', 'e18', 'left'], ['e18', 'right', 'e19', 'left'], ['e19', 'right', 'e66', 'left'], ['e66', 'right', 'e20', 'left'],
     ['e20', 'right', 'e21', 'left'], ['e21', 'right', 'e22', 'left'], ['e22', 'right', 'e23', 'left'],
     ['e24', 'right', 'e25', 'left'], ['e25', 'right', 'e26', 'left'], ['e26', 'right', 'e27', 'left'], ['e28', 'right', 'e67', 'left'], ['e67', 'right', 'e29', 'left'],
-    ['e29', 'right', 'e30', 'left'], ['e30', 'right', 'e31', 'left'], ['e69', 'right', 'e70', 'left', 0, 'Stockroom · Event Ship'], ['e70', 'right', 'e78', 'left', 0, 'guest picks a gift'],
+    ['e29', 'right', 'e30', 'left'], ['e30', 'right', 'e31', 'left'], ['e69', 'right', 'e70', 'left'], ['e70', 'right', 'e78', 'left'],
     ['e27', 'bottom', 'e25', 'bottom', 1, 'nominate one more'], ['e14', 'bottom', 'e24', 'left', 1, 'task'], ['e25', 'top', 'e16', 'bottom', 1, 'nominations up, approvals down', 1],
     ['e19', 'bottom', 'e28', 'top', 1, 'brief by email at lock'], ['e21', 'bottom', 'e30', 'top', 1, 'sent as the seller'], ['e31', 'top', 'e22', 'bottom', 1, 'meeting held'],
     ['e66', 'bottom', 'e67', 'top', 1, 'letter in your name', 1], ['e67', 'bottom', 'e69', 'top', 1, 'letters to print'],
+    ['e80', 'right', 'e81', 'left'], ['e69', 'bottom', 'e80', 'top', 1, 'print files'], ['e70', 'bottom', 'e81', 'top', 1, 'pickup booked'], ['e78', 'bottom', 'e82', 'top', 1, 'order'],
   ],
 };
 
@@ -64,7 +69,7 @@ const CSS = `
 .cv-shape{position:absolute;display:grid;place-items:center;text-align:center;padding:8px 12px;border-radius:10px;font:400 14px/1.3 Inter;color:#1E1A2E;white-space:pre-wrap;
   opacity:0;transform:scale(.96);transition:opacity .45s cubic-bezier(.23,1,.32,1),transform .45s cubic-bezier(.23,1,.32,1),filter .25s,box-shadow .25s}
 .cv-shape.pill{border-radius:999px}
-.cv-shape.p{background:#B3A2F4}.cv-shape.s{background:#93ADF4}.cv-shape.o{background:#97D3A2}
+.cv-shape.p{background:#B3A2F4}.cv-shape.s{background:#93ADF4}.cv-shape.o{background:#97D3A2}.cv-shape.w{background:#F4C79A}
 .cv-on .cv-shape{opacity:1;transform:none}
 .cv-focus .cv-shape{filter:grayscale(.85) opacity(.35)}
 .cv-focus .cv-shape.hl{filter:none;box-shadow:0 0 0 3px var(--ink)}
@@ -147,7 +152,7 @@ export function mountBoard(wrap) {
     const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 4); s = s0 + (ns - s0) * e; tx = x0 + (nx - x0) * e; ty = y0 + (ny - y0) * e; apply(); if (k < 1) anim = requestAnimationFrame(step); };
     anim = requestAnimationFrame(step); };
   const zoomAt = (f, cx, cy, ms) => { const ns = Math.min(1.6, Math.max(0.15, s * f)); to(ns, cx - (cx - tx) * (ns / s), cy - (cy - ty) * (ns / s), ms); };
-  const fit = (ms) => { const W = wrap.clientWidth, H = wrap.clientHeight, bw = 4140, bh = 1180; const ns = Math.min(W / bw, H / bh) * 0.94; to(ns, (W - bw * ns) / 2, (H - bh * ns) / 2 + 10, ms); };
+  const fit = (ms) => { const W = wrap.clientWidth, H = wrap.clientHeight, bw = 4140, bh = 1400; const ns = Math.min(W / bw, H / bh) * 0.94; to(ns, (W - bw * ns) / 2, (H - bh * ns) / 2 + 10, ms); };
   const start = () => { if (small) { s = 0.3; tx = 6; ty = 30; } else { s = 0.5; tx = 10; ty = -6; } apply(); };
   start();
   ui.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fit !== undefined) return fit(); zoomAt(b.dataset.z > 0 ? 1.25 : 0.8, wrap.clientWidth / 2, wrap.clientHeight / 2); });
