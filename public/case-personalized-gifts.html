@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Kamal designed personalized gifts at DelightLoop: one campaign that sends each person their own gift, letter and signer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Saloi">
+<meta property="og:title" content="Personalized gifts · Kamal Saloi">
+<meta property="og:description" content="How Kamal designed personalized gifts at DelightLoop: one campaign that sends each person their own gift, letter and signer.">
+<meta property="og:image" content="https://kamalsaloi.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kamalsaloi.vercel.app/assets/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<title>Personalized gifts · Kamal Saloi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.split{position:relative;width:min(860px,calc(100% - 40px));margin:32px auto 8px;display:grid;grid-template-columns:1fr 64px 200px;align-items:center;gap:16px}
+.many{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.many span,.one{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--tray);font-size:13px;color:var(--ink2);transition:transform .8s var(--ease) var(--d),opacity .6s var(--ease) var(--d)}
+.many span b,.one b{font-weight:500;color:var(--ink)}
+.many span small,.one small{font:500 11px 'JetBrains Mono',monospace;color:var(--muted)}
+.split .arr{font:500 30px Caveat,cursive;color:var(--purple);text-align:center;opacity:0;transition:opacity .4s var(--ease) 1.2s}
+.one{background:var(--pSoft);padding:16px;gap:6px;opacity:0;transform:scale(.9);transition:opacity .5s var(--ease) 1.4s,transform .6s cubic-bezier(.34,1.4,.64,1) 1.4s}
+.one b{font-size:15px}
+.split.in .many span{transform:translateX(calc(var(--x) * 1px)) scale(.96);opacity:.35}
+.split.in .arr{opacity:1}
+.split.in .one{opacity:1;transform:none}
+.splitcap{width:min(860px,calc(100% - 40px));margin:0 auto 24px;font:500 22px/1.1 Caveat,cursive;color:var(--purple)}
+@media (max-width:760px){.split{grid-template-columns:1fr}.split .arr{transform:rotate(90deg)}.many{grid-template-columns:repeat(3,1fr)}.split.in .many span{transform:none}}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:4px}
+.who div{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink2)}
+.who b{color:var(--ink);font-weight:600}
+@media (max-width:760px){.who{grid-template-columns:1fr}}
+.est{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;align-items:baseline;padding:4px 0}
+.est b{font:600 30px/1 Inter;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.est span{color:var(--ink2)}
+.est i{font-style:normal;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="topblur"></div>
+<a class="back" href="index.html"><i>←</i> Kamal Saloi</a>
+
+<header class="hero" id="top">
+  <div class="col">
+    <h1 class="rv">Personalized gifts</h1>
+    <p class="lede rv">One campaign that sends every person their own gift, letter and signer, instead of eleven campaigns built by hand.</p>
+    <div class="meta rv">
+      <div><span>Role</span>Product designer, end to end</div>
+      <div><span>Company</span>DelightLoop</div>
+      <div><span>When</span>Dec 10 to 15, 2026</div>
+      <div><span>Status</span>Designed, being built</div>
+    </div>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"h1","x":18,"y":31},{"n":"h2","x":45,"y":51},{"n":"h3","x":62,"y":52}]'>
+    <span class="note" id="h1" style="left:4%;top:0">44 picked in one click</span>
+    <span class="note" id="h2" style="left:30%;top:8px">a different gift each</span>
+    <span class="note" id="h3" style="left:66%;top:0">and the reason why</span>
+    <div class="frame"><img src="assets/pg-picked.jpg" alt="Campaign page with a different gift picked for each person, and the reason for each pick"></div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Okay, picture this</h2>
+    <p class="rv">DelightLoop helps B2B companies send gifts and printed letters to the people they want to meet or thank. You set up a <b>campaign</b>: who gets it, what they get, who signs the note. Then DelightLoop buys, prints and ships everything.</p>
+    <p class="rv">A procurement software customer wanted to thank about 80 executives before the holidays. Not with one gift for everyone. They wanted <b>4 different gifts, 2 versions of the note for each gift, and 3 different people signing them</b>, depending on who the guest was.</p>
+    <p class="rv">Very reasonable. And DelightLoop couldn't do it. One campaign held one gift, one message and one signer.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">So our team did it by hand</h2>
+    <p class="rv">The customer couldn't set this up themselves, so our campaign ops team did. They split the list into every combination and built <b>11 separate campaigns</b>, 3 for one group of executives and 8 for another, one at a time, over about four hours of one afternoon. Every draft was checked by hand.</p>
+  </div>
+  <div class="split rv" id="split">
+    <div class="many">
+      <span style="--x:120;--d:0ms"><b>CPO · 1</b><small>gift · note · signer</small></span>
+      <span style="--x:90;--d:40ms"><b>CPO · 2</b><small>gift · note · signer</small></span>
+      <span style="--x:60;--d:80ms"><b>CPO · 3</b><small>gift · note · signer</small></span>
+      <span style="--x:30;--d:120ms"><b>US · 1</b><small>gift · note · signer</small></span>
+      <span style="--x:120;--d:160ms"><b>US · 2</b><small>gift · note · signer</small></span>
+      <span style="--x:90;--d:200ms"><b>US · 3</b><small>gift · note · signer</small></span>
+      <span style="--x:60;--d:240ms"><b>US · 4</b><small>gift · note · signer</small></span>
+      <span style="--x:30;--d:280ms"><b>US · 5</b><small>gift · note · signer</small></span>
+      <span style="--x:120;--d:320ms"><b>US · 6</b><small>gift · note · signer</small></span>
+      <span style="--x:90;--d:360ms"><b>US · 7</b><small>gift · note · signer</small></span>
+      <span style="--x:60;--d:400ms"><b>US · 8</b><small>gift · note · signer</small></span>
+    </div>
+    <div class="arr">→</div>
+    <div class="one"><b>Thank you, Q4</b><small>1 campaign</small><small>each person their own gift, note and signer</small></div>
+  </div>
+  <p class="splitcap rv">11 campaigns, about 4 hours of ops time. The goal: one.</p>
+  <div class="col">
+    <p class="rv">This is the kind of research you don't have to go looking for. A real customer hit a real wall, and our own team paid for it with an afternoon. The brief wrote itself: <b>a list with different gifts, notes and signers should run as one campaign, launched in one step, by the customer.</b></p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Three people want this, for different reasons</h2>
+    <div class="who rv">
+      <div><b>The marketing manager</b>Wants to do it herself, today, without filing a request and waiting on our team.</div>
+      <div><b>Campaign ops and customer success</b>Want to stop building campaigns for customers. When they do build one, it should take minutes, not an afternoon.</div>
+      <div><b>The product</b>Eleven copies of one campaign means eleven sets of numbers, eleven things to pause and eleven places for a mistake.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Where does "personal" live? Four tries</h2>
+    <p class="rv">The hard part wasn't the screen. It was where personalization sits in a campaign. I moved it four times in three days.</p>
+    <ul class="twist rv" id="twist1">
+      <li><div class="d">Dec 10</div><span class="t">Put it in the Gift step. Next to "one gift for all", add "a gift for each person" and "a gift for each group".</span></li>
+      <li><div class="d">Dec 11, morning</div><span class="t">But it's not only the gift. The signer and the note change too, so you'd build the same groups three times. Move groups up into Set up.</span></li>
+      <li><div class="d">Dec 11, later</div><span class="t">Give it its own step between Sequence and Review: groups as rows, everything that changes as columns.</span></li>
+      <li class="now"><div class="d">Dec 12</div><span class="t">No groups at all. The customer's spreadsheet already has the columns (city, tier, who signs), so those become tags. You save the campaign first, then personalize it on its own tab.</span></li>
+    </ul>
+    <p class="rv">Groups were something new to make, name and keep in sync. Tags were already in the file they uploaded. Each version asked less of the customer than the one before.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Start with something safe</h2>
+    <p class="rv">Every gift and letter step gets a <b>fallback</b>: the gift and note anyone gets if nobody personalizes them. So a campaign is always ready to go. Personalizing makes it better; it's never what makes it work.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"f1","x":80,"y":23},{"n":"f2","x":89,"y":70,"bend":-1}]'>
+    <span class="note" id="f1" style="left:62%;top:0">the fallback, for anyone not picked</span>
+    <span class="note" id="f2" style="left:92%;top:58%">signer changes <br>per person</span>
+    <div class="frame"><img src="assets/pg-sequence.jpg" alt="Sequence with the Thank-you gift step open, showing the fallback gift and a personalized signer"></div>
+  </div>
+  <div class="col">
+    <p class="rv">I made <b>Save</b> the main button on Review, not Launch. Launching straight away still works, but it says plainly that everyone gets the fallback. We want to nudge people toward the personal version, because that's what nobody else in this market does.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">Then, let DelightLoop pick</h2>
+    <p class="rv">On the saved campaign there's a new tab. Before anything happens, it shows everyone on the fallback, and one offer: <b>let DelightLoop pick a gift for each person</b>, under a price you set.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"a1","x":36,"y":34},{"n":"a2","x":67,"y":34}]'>
+    <span class="note" id="a1" style="left:6%;top:0">nothing AI-made until you ask</span>
+    <span class="note" id="a2" style="left:62%;top:8px">you set the most it spends</span>
+    <div class="frame"><img src="assets/pg-start.jpg" alt="The Dynamic tab before any picks: everyone on the fallback gift, with a button to pick gifts for 48 people"></div>
+  </div>
+  <div class="col">
+    <p class="rv">Picks cost credits, so nothing shows up until you ask for it. Then every pick comes with <b>a reason</b>, taken from what that person shares in public: "posted about making hot cocoa with his kids". A gift you can't explain feels random. A gift with a reason feels like somebody thought about you, and the marketing manager can check every one before it ships.</p>
+    <p class="rv">Filter by a tag and it flips to one gift for that whole slice. Here, 14 people in Atlanta, with two other picks next to it in case the first doesn't land.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"t1","x":21,"y":23},{"n":"t2","x":34,"y":50},{"n":"t3","x":86,"y":44,"bend":-1}]'>
+    <span class="note" id="t1" style="left:0;top:0">a tag from their sheet</span>
+    <span class="note" id="t2" style="left:30%;top:0">fits 11 of 14, and says so</span>
+    <span class="note" id="t3" style="left:78%;top:0">two backups</span>
+    <div class="frame"><img src="assets/pg-tag.jpg" alt="One gift picked for the 14 people tagged Atlanta, with two other options beside it"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">The letter follows the gift</h2>
+    <p class="rv">Same idea for the printed note. The signer comes from a column in their sheet. DelightLoop can write each note, and it points at the gift that person is getting, so the letter and the box tell one story.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"l1","x":33,"y":36},{"n":"l2","x":87,"y":37,"bend":-1}]'>
+    <span class="note" id="l1" style="left:4%;top:0">signers matched from the sheet</span>
+    <span class="note" id="l2" style="left:66%;top:0">or write them yourself</span>
+    <div class="frame"><img src="assets/pg-letters.jpg" alt="Letters tab with a personal note written for each person, each signed by their own signer"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">One person, the whole picture</h2>
+    <p class="rv">Click anyone to see everything they'll get, in order: the email, the LinkedIn note, the letter with its signer, the gift. You can change any of it, but only until that step starts for them. After that, it's already in a box.</p>
+  </div>
+  <div class="wide fig rv" data-arrows='[{"n":"o1","x":77,"y":58},{"n":"o2","x":77,"y":89}]'>
+    <span class="note" id="o1" style="left:52%;top:0">their own note</span>
+    <span class="note" id="o2" style="left:30%;top:0">their own gift</span>
+    <div class="frame"><img src="assets/pg-person.jpg" alt="Person panel showing one person's email, LinkedIn message, letter and gift"></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2 class="rv">What it changes</h2>
+    <p class="rv">It's with engineering now, so these are the numbers we're aiming for, not results yet. I'll swap them for real ones after launch.</p>
+    <div class="est rv">
+      <b>11 → 1</b><span>campaigns for a list like this one <i>· real starting point</i></span>
+      <b>~4 hrs → minutes</b><span>of campaign ops time per customer setup <i>· expected</i></span>
+      <b>0 → self-serve</b><span>the customer builds it without asking us <i>· expected</i></span>
+    </div>
+    <p class="rv">And two things that don't fit in a number. The product gets simpler, because one campaign replaces a pile of copies. And DelightLoop gets a story nobody else has in a demo: upload a list, and every person gets a gift picked for them, with a reason you can read.</p>
+  </div>
+</section>
+
+<div class="col next"><a href="case-dinner-loop.html"><b>Dinner Loop</b><span>Next case study →</span></a></div>
+
+<script type="module">
+import { theme, mountDock } from './shared.js';
+import { mountCase } from './case.js';
+theme(false); mountDock({ home: 'index.html', work: 'index.html#work', about: 'index.html#about' });
+mountCase();
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }, { threshold: 0.5 }).observe(document.getElementById('split'));
+</script>
+</body>
+</html>

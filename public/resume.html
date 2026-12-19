@@ -14,42 +14,39 @@
 :root.dark{--bg:#0F0F10;--ink:#EDEDEF;--ink2:#C9C8CD;--muted:#8E8D93;--line:#232326;--paper:#151517}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--ink)}
-body{font:400 14px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:56px 20px 140px}
+body{font:400 14px/1.55 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:56px 20px 140px}
 a{color:inherit;text-decoration:none}
 .bar{width:min(794px,100%);margin:0 auto 20px;display:flex;align-items:center;gap:12px}
 .bar a.back{color:var(--muted);font-size:14px}
 .bar a.dl{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;transition:transform .2s var(--ease),opacity .2s}
 .bar a.dl:hover{transform:translateY(-1px)}.bar a.dl:active{transform:scale(.97)}
 .bar a.dl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sheet{width:min(794px,100%);margin:0 auto;background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.18);padding:56px 60px;opacity:0;transform:translateY(12px);filter:blur(4px);animation:in .7s var(--ease) .05s forwards}
+.sheet{width:min(794px,100%);margin:0 auto;background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.18);padding:52px 56px;opacity:0;transform:translateY(12px);filter:blur(4px);animation:in .7s var(--ease) .05s forwards}
 @keyframes in{to{opacity:1;transform:none;filter:none}}
-header{display:flex;align-items:flex-end;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-header img{width:64px;height:64px;border-radius:12px;object-fit:cover;object-position:50% 20%}
-h1{font:600 30px/1.1 Inter;letter-spacing:-.02em}
-.role{color:var(--muted);margin-top:6px}
-.links{margin-left:auto;text-align:right;font:500 12px/1.8 'JetBrains Mono',monospace;color:var(--ink2)}
-.links a:hover{color:var(--ink);text-decoration:underline}
-.intro{padding:20px 0 4px;color:var(--ink2);font-size:15px}
-section{padding-top:22px}
-h2{font:500 13px Inter;color:var(--muted);margin-bottom:12px}
-.job{display:grid;grid-template-columns:1fr auto;row-gap:2px;padding-bottom:16px}
-.job+.job{padding-top:16px;border-top:1px solid var(--line)}
-.job b{font-weight:600;font-size:15px}.job .t{color:var(--muted)}
-.job .d{font:500 12px/1.9 'JetBrains Mono',monospace;color:var(--muted);text-align:right}
-.job ul{grid-column:1/-1;margin-top:8px;padding-left:16px;display:flex;flex-direction:column;gap:5px;color:var(--ink2)}
-.job li::marker{color:var(--muted)}
-.job li b{font-size:14px;font-weight:500;color:var(--ink)}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.skills span{padding:4px 10px;border-radius:6px;background:var(--bg);box-shadow:0 0 0 1px var(--line);font-size:13px;color:var(--ink2)}
-.self{color:var(--ink2)}
-@media (max-width:640px){.sheet{padding:28px 22px}header{flex-wrap:wrap}.links{margin-left:0;text-align:left;width:100%}.job{grid-template-columns:1fr}.job .d{text-align:left}}
+header{text-align:left}
+h1{font:600 28px/1.15 Inter,Arial,sans-serif;letter-spacing:-.01em}
+.role{font-size:16px;color:var(--ink2);margin-top:2px}
+.contact{margin-top:8px;color:var(--ink2);font-size:13px}
+.contact a:hover{text-decoration:underline}
+section{margin-top:20px}
+h2{font:600 14px/1.4 Inter,Arial,sans-serif;color:var(--ink);padding-bottom:4px;border-bottom:1px solid var(--ink);margin-bottom:10px;letter-spacing:.02em}
+p{color:var(--ink2)}
+.job+.job{margin-top:14px}
+.jh{display:flex;justify-content:space-between;gap:16px}
+.jh b{font-weight:600}
+.jh span{color:var(--muted);white-space:nowrap}
+.co{color:var(--muted);font-size:13px}
+ul{margin-top:6px;padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--ink2)}
+li::marker{color:var(--muted)}
+.sk p+p{margin-top:4px}.sk b{color:var(--ink);font-weight:600}
+@media (max-width:640px){.sheet{padding:28px 22px}.jh{flex-direction:column;gap:0}}
 @page{size:A4;margin:0}
 @media print{
   :root,:root.dark{--bg:#FBFBFA;--ink:#141317;--ink2:#3C3B41;--muted:#6E6D73;--line:#E7E6E3;--paper:#FCFCFD}
-  body{padding:0;background:var(--paper)}
+  body{padding:0;background:var(--paper);font-size:12.5px;line-height:1.45}
   .bar,.dock{display:none!important}
-  .sheet{width:210mm;min-height:297mm;border-radius:0;box-shadow:none;padding:16mm 16mm 14mm;opacity:1;transform:none;filter:none;animation:none}
-  body{font-size:13px;line-height:1.5}.intro{font-size:14px;padding-top:16px}section{padding-top:16px}.job{padding-bottom:12px}.job+.job{padding-top:12px}.job ul{gap:4px;margin-top:6px}h2{margin-bottom:8px}.sheet{height:297mm;overflow:hidden}
+  .sheet{width:210mm;height:297mm;overflow:hidden;border-radius:0;box-shadow:none;padding:14mm 15mm;opacity:1;transform:none;filter:none;animation:none}
+  section{margin-top:14px}ul{gap:3px}
 }
 </style>
 </head>
@@ -57,49 +54,54 @@ h2{font:500 13px Inter;color:var(--muted);margin-bottom:12px}
 <div class="bar"><a class="back" href="index.html">← kamalsaloi.vercel.app</a><a class="dl" href="Kamal-Saloi-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a></div>
 <main class="sheet">
   <header>
-    <img src="assets/Kamal.webp" alt="Kamal Saloi">
-    <div><h1>Kamal Saloi</h1><p class="role">Product designer · Bangalore, open to remote</p></div>
-    <div class="links">
-      <a href="https://kamalsaloi.vercel.app">kamalsaloi.vercel.app</a><br>
-      <a href="mailto:kamalsaloi2004@gmail.com">kamalsaloi2004@gmail.com</a><br>
-      <a href="https://www.linkedin.com/in/kamal-saloi-01731b342/">linkedin.com/in/kamal-saloi</a><br>
-      <a href="https://x.com/KamalSaloi15710">x.com/KamalSaloi15710</a>
-    </div>
+    <h1>Kamal Saloi</h1>
+    <p class="role">Product Designer</p>
+    <p class="contact">Bengaluru, India<br><a href="mailto:kamalsaloi2004@gmail.com">kamalsaloi2004@gmail.com</a> &nbsp;|&nbsp; <a href="https://kamalsaloi.vercel.app">kamalsaloi.vercel.app</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/kamal-saloi-01731b342/">linkedin.com/in/kamal-saloi-01731b342</a></p>
   </header>
 
-  <p class="intro">I think about the whole product, design the experience and ship the frontend myself. I care most about the UX: the decision behind each screen, and what it changes for everyone else who touches it.</p>
+  <section>
+    <h2>Summary</h2>
+    <p>Product designer who takes B2B products from UX strategy to polished UI, and ships the frontend too. Strong in user research, user flows, information architecture, interaction design and design systems. I care most about the decision behind each screen and what it changes for everyone else who touches the product.</p>
+  </section>
 
   <section>
     <h2>Experience</h2>
     <div class="job">
-      <div><b>DelightLoop</b> <span class="t">· Product designer</span></div><div class="d">Oct 2026 – Present</div>
+      <div class="jh"><b>Product Designer, DelightLoop</b><span>Oct 2026 – Present</span></div>
+      <p class="co">B2B gifting and direct mail platform</p>
       <ul>
-        <li>Own product design across three B2B products for three different users: the app where marketers and sellers run gift and letter campaigns, GiftOps where our team prepares every send, and the portal print partners use to print and ship.</li>
-        <li><b>Dinner Loop.</b> Sellers nominate guests as Tasks inside the product, so every nomination brings a seller into DelightLoop. The seating chart seats each yes as it arrives, shows each company's CRM pipeline on its seat, and locks on the print deadline.</li>
-        <li><b>Event creation.</b> Paste an event link and the app reads the page, then asks only for what it couldn't find. Guest pages come in themes, and a held seat stays held until the host approves.</li>
-        <li><b>Audience import.</b> Made every column optional so messy lists still get in, and turned AI fixes into suggestions people accept, each with its reason shown.</li>
-        <li>Design the printed side too: personalised letters with handwritten notes and QR codes, and ticket-style conference invites.</li>
-        <li>Built and run the design system and component library, light and dark, and prototype flows in HTML and React for customer demos.</li>
+        <li>Own end-to-end product design across three B2B products for three user types: the app where marketers and sellers run gift and letter campaigns, the ops tool where our team prepares every send, and the portal print partners use to print and ship.</li>
+        <li>Designed the Dinner Loop, a ready-made plan for running a business dinner from guest invites to booking meetings afterwards. Sellers nominate guests as tasks, and a live seating chart shows each company's CRM pipeline and locks on the print deadline.</li>
+        <li>Designed event creation: paste an event link, the app reads the page and asks only for what it couldn't find. Guest pages come in themes, and held seats stay held until the host approves.</li>
+        <li>Redesigned audience import so messy lists still get in, and turned AI fixes into suggestions users accept, each with its reason shown.</li>
+        <li>Designed printed pieces too: personalised letters with handwritten notes and QR codes, and ticket-style conference invites.</li>
+        <li>Built and maintain the design system and component library (light and dark), and prototype flows in HTML and React for customer demos and usability testing.</li>
       </ul>
     </div>
     <div class="job">
-      <div><b>AiDOOS</b> <span class="t">· Product designer</span></div><div class="d">Feb 2026 – Oct 2026</div>
+      <div class="jh"><b>Founding Product Designer, AiDOOS</b><span>Feb 2026 – Oct 2026</span></div>
+      <p class="co">AI-native B2B virtual delivery platform</p>
       <ul>
-        <li>The only designer for nine months. Shaped the design of the whole platform.</li>
-        <li><b>AI proposal flow.</b> Redesigned the path from one line typed on the homepage to a signed, priced proposal, then the statement of work, wallet funding and the project workspace.</li>
-        <li><b>Vantage.</b> Designed an AI that finds a company's broken process and suggests a loop to fix it, including the screens that show how it got to the answer, which did more for trust than a smarter answer would have.</li>
+        <li>Sole designer for the whole platform: landing pages, onboarding, two role-specific dashboards and the AI proposal flow, from one typed line to a signed, priced proposal.</li>
+        <li>Designed Vantage, an agentic research tool that recommends which manual processes AI agents can take over, with visible AI reasoning to build user trust.</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>Self-initiated</h2>
-    <p class="self">Redesigns of Zenzio and Landeed, on the portfolio.</p>
+    <h2>Selected Projects</h2>
+    <ul>
+      <li>Redesigned the onboarding of a property-records platform (self-initiated): moved from an intent-first to a property-first flow that shows value before sign-up.</li>
+      <li>Redesigned landing-page hero sections for early-stage AI products, shipped as live responsive builds.</li>
+    </ul>
   </section>
 
-  <section>
+  <section class="sk">
     <h2>Skills</h2>
-    <div class="skills"><span>Product and UX design</span><span>Interaction and motion</span><span>Design systems</span><span>Prototyping in HTML, CSS, JS and React</span><span>Paper</span><span>Figma</span><span>Designing with AI tools</span></div>
+    <p><b>Product and UX:</b> Product Strategy, User Research, Usability Testing, User Flows, Wireframing, Information Architecture, Interaction Design, Design Systems, Prototyping, Responsive Design, Motion Design</p>
+    <p><b>Design tools:</b> Paper, Figma, Framer</p>
+    <p><b>Frontend:</b> React, TypeScript, JavaScript, HTML, CSS, GSAP, Framer Motion</p>
+    <p><b>AI workflows:</b> Claude Code, AI-assisted design and prototyping</p>
   </section>
 </main>
 <script type="module">

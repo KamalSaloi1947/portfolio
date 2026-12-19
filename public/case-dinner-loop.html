@@ -31,22 +31,26 @@
 .n1{left:calc(100% + 12px);top:96px}.n2{right:calc(100% + 12px);top:300px}.n3{left:calc(100% + 12px);top:360px}
 .n1::before{content:"← "}.n2::after{content:" →"}.n3::before{content:"← "}
 @media (max-width:760px){.letterfig{height:600px}.lenv{height:240px}.letterfig.in .lcard{transform:translateY(-320px)}.lnote{display:none}}
-.fan{position:relative;height:520px;border-radius:22px;overflow:hidden;margin-top:40px}
-.fan img{position:absolute;left:50%;top:50%;width:min(42%,460px);border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:transform .9s cubic-bezier(.23,1,.32,1),box-shadow .3s;cursor:default;z-index:1}
-.fan.in .c1{transform:translate(-100%,-64%) rotate(-7deg)}
-.fan.in .c2{transform:translate(-50%,-36%) rotate(2deg)}
-.fan.in .c3{transform:translate(0%,-62%) rotate(6deg)}
+.stickers{display:flex;justify-content:center;gap:12px;width:min(900px,calc(100% - 40px));margin:24px auto 0}
+.stickers img{width:24%;transform:rotate(var(--r));filter:drop-shadow(0 14px 18px rgba(20,19,23,.22));transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+.stickers img:hover{transform:rotate(0) scale(1.06)}
+@media (max-width:760px){.stickers{flex-wrap:wrap}.stickers img{width:46%}}
+.fan{position:relative;height:580px;border-radius:22px;overflow:hidden;margin-top:40px}
+.fan img{position:absolute!important;left:50%;top:50%;width:min(46%,500px);border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:transform .9s cubic-bezier(.23,1,.32,1),box-shadow .3s;cursor:default;z-index:1}
+.fan.in .c1{transform:translate(-95%,-85%) rotate(-5deg)}
+.fan.in .c2{transform:translate(-5%,-72%) rotate(4deg)}
+.fan.in .c3{transform:translate(-50%,2%) rotate(-1.5deg);z-index:2}
 .fan.in img:hover{z-index:5;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
-.fan.in .c1:hover{transform:translate(-100%,-68%) rotate(0) scale(1.04)}
-.fan.in .c2:hover{transform:translate(-50%,-40%) rotate(0) scale(1.04)}
-.fan.in .c3:hover{transform:translate(0%,-66%) rotate(0) scale(1.04)}
+.fan.in .c1:hover{transform:translate(-95%,-88%) rotate(0) scale(1.04)}
+.fan.in .c2:hover{transform:translate(-5%,-75%) rotate(0) scale(1.04)}
+.fan.in .c3:hover{transform:translate(-50%,0) rotate(0) scale(1.04)}
+@media (max-width:760px){.fan{height:500px}.fan img{width:80%}.fan.in .c1{transform:translate(-50%,-155%) rotate(-4deg)}.fan.in .c2{transform:translate(-50%,-50%) rotate(3deg)}.fan.in .c3{transform:translate(-50%,55%) rotate(-2deg)}}
 .today{position:relative;width:min(860px,calc(100% - 40px));margin:24px auto 48px;border-radius:22px;overflow:hidden}
 .today img{display:block;width:100%}
 .tchips span{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#FCFCFD;color:#3C3B41;font-size:13px;white-space:nowrap;box-shadow:0 1px 0 rgba(20,19,23,.04),0 8px 24px -10px rgba(60,30,120,.28),inset 0 0 0 1px rgba(20,19,23,.06);opacity:0;transform:translateY(10px) scale(.94) rotate(var(--r));transition:opacity .45s var(--ease) var(--d),transform .6s cubic-bezier(.34,1.4,.64,1) var(--d)}
 .tchips svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--purple);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .today.in .tchips span{opacity:1;transform:rotate(var(--r))}
 @media (max-width:760px){.today{overflow:visible;border-radius:16px;margin-bottom:32px}.today img{border-radius:16px}.tchips{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}.tchips span{position:static;font-size:13px;padding:6px 12px}}
-@media (max-width:760px){.fan{height:420px}.fan img{width:70%}.fan.in .c1{transform:translate(-60%,-95%) rotate(-6deg)}.fan.in .c2{transform:translate(-50%,-50%) rotate(2deg)}.fan.in .c3{transform:translate(-40%,-5%) rotate(5deg)}}
 </style>
 </head>
 <body>
@@ -249,16 +253,23 @@
 <section>
   <div class="col">
     <h2 class="rv">Oh, and I design the letters too</h2>
-    <p class="rv">Not just the screens that send them. These are three directions for one conference invite, each one a ticket made out to one guest.</p>
+    <p class="rv">Not just the screens that send them. This is a ticket I designed for a customer's finance conference, held in a football stadium. So it follows their brand and a match-day theme, and has nothing to do with the dinner. Names and dates are changed here.</p>
   </div>
   <div class="wide rv"><div class="shaded fan" data-palette="vivid" id="fan">
-    <img class="c1" src="assets/letter-matchday.jpg" alt="Matchday invite card">
-    <img class="c2" src="assets/letter-onenight.jpg" alt="One Night Only invite card">
-    <img class="c3" src="assets/letter-pass.jpg" alt="The Pass invite card">
+    <img class="c1" src="assets/ticket-front.jpg" alt="Ticket front: an invitation made out to one guest, with dates and venue on the stub">
+    <img class="c2" src="assets/ticket-back.jpg" alt="Ticket back: a note from the founder and a QR to claim the seat">
+    <img class="c3" src="assets/ticket-envelope.jpg" alt="Envelope: Your invite to the stadium, with a sticker of the guest">
   </div></div>
+  <div class="col" style="padding-top:40px"><p class="rv">Every envelope carries a sticker of the guest, one of four match-day scenes.</p></div>
+  <div class="stickers rv" id="stickers">
+    <img src="assets/sticker-1.png" alt="Sticker: road to the summit, driving to the stadium" style="--r:-6deg">
+    <img src="assets/sticker-2.png" alt="Sticker: game on, their surname on a jersey" style="--r:4deg">
+    <img src="assets/sticker-3.png" alt="Sticker: CFO of the match, goal celebration" style="--r:-3deg">
+    <img src="assets/sticker-4.png" alt="Sticker: see you at the summit" style="--r:5deg">
+  </div>
 </section>
 
-<div class="col next"><a href="case-event-creation.html"><b>Event creation</b><span>Next case study →</span></a></div>
+<div class="col next"><a href="case-personalized-gifts.html"><b>Personalized gifts</b><span>Next case study →</span></a></div>
 
 <script type="module">
 import { theme, mountDock } from './shared.js';

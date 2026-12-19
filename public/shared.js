@@ -135,10 +135,10 @@ export const COVER_CSS = `
 `;
 
 export const PROJECTS = [
+  { id: 'gifts', name: 'Personalized gifts', org: 'DelightLoop', tag: 'Lead case study',
+    line: 'One campaign sends each person their own gift, note and signer.' },
   { id: 'dinner', name: 'Dinner Loop', org: 'DelightLoop', tag: 'Lead case study',
     line: 'Salespeople nominate guests from a link, with no login. When the table is full, every open invite stops.' },
-  { id: 'event', name: 'Event creation', org: 'DelightLoop', tag: 'Lead case study',
-    line: 'Paste a link and the event fills itself in. Paid events stay where they are sold. We only keep the records.' },
   { id: 'zenzio', name: 'Zenzio', org: 'Food delivery',
     line: 'When it rains, the app says so, and says the whole rain fee goes to your rider.' },
   { id: 'landeed', name: 'Landeed', org: 'Property',
@@ -198,10 +198,10 @@ export const ABOUT = `<p>I'm Kamal, a product designer in Bangalore. At DelightL
 
 /* real work, shared by every version */
 export const WORK = [
+  { id: 'gifts', name: 'Personalized gifts', org: 'DelightLoop', lead: true, href: 'case-personalized-gifts.html', shots: ['pg-picked.jpg', 'pg-tag.jpg', 'pg-person.jpg'],
+    line: 'A customer needed 11 campaigns to send different gifts, notes and signers. Now it is one campaign, and DelightLoop picks each gift with a reason.' },
   { id: 'dinner', name: 'Dinner Loop', org: 'DelightLoop', lead: true, href: 'case-dinner-loop.html', shots: ['dl-seating.jpg', 'dl-plan.jpg', 'dl-live.jpg'],
     line: "Each seat shows that company's open pipeline from the CRM. Locking the chart again reprints only the seat cards that changed." },
-  { id: 'event', name: 'Event creation', org: 'DelightLoop', lead: true, href: 'case-event-creation.html', shots: ['ev-events.jpg', 'ev-new.jpg', 'ev-link.jpg'],
-    line: 'A dinner is a record, not a page. Invites, RSVPs and the guest pages all run in its Dinner Loop.' },
   { id: 'zenzio', name: 'Zenzio', org: 'Food delivery · redesign', shots: ['zz-card.jpg', 'https://www.loom.com/v1/videos/bed821b2a2bb4430a25d3438ef3957f2/thumbnail.gif'], loom: 'bed821b2a2bb4430a25d3438ef3957f2',
     line: 'The cart said ₹66, then asked for ₹129.30 at checkout. I redesigned it so every fee, and the reason for it, shows before you tap Pay.' },
   { id: 'landeed', name: 'Landeed', org: 'Property · redesign', shots: ['https://www.loom.com/v1/videos/0113df9eb41e44be9771f0b15041b72c/thumbnail.gif'], loom: '0113df9eb41e44be9771f0b15041b72c', site: 'https://landeed-omega.vercel.app/',
